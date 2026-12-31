@@ -130,11 +130,11 @@ images each, it is at least one point for \WIncOne{} (no prediction).
 \emph{Label budget.} The counts of this paragraph are post hoc. Counting the
 labels of both halves and splitting them equally, the plain (adaptive) bound reaches one point on the validation set
 for \WBudD{} (\WBudAdD) of 18 classifiers with 5{,}000 labels, for \WBudE{}
-(\WBudAdE) with 10{,}000 and for none with 1{,}000. A finer monitor needs
-more labels, the term $B/n$ of Proposition~\ref{prop:size}: with 2{,}500
-labelled rows and labelled fitting, \WGridTwentyC{} classifiers reach one
-point with 20 bins and \WGridFiveHundredC{} with 500
-(Appendix~\ref{app:witness}).
+(\WBudAdE) with 10{,}000 and for none with 1{,}000. With 25{,}000
+fitting labels and 2{,}500 further labelled rows, the plain bound reaches
+one point for \WGridTwentyC{} classifiers with 20 bins and for
+\WGridFiveHundredC{} with 500, consistent with the term $B/(4n)$ of
+Proposition~\ref{prop:size} (Appendix~\ref{app:witness}).
 
 \emph{Choice of offset.} Fitting needs no labels when the bin accuracy $\mu$
 in the offsets is replaced by a guess $r$: the bound keeps its level and, at
