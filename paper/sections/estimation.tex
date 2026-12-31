@@ -13,11 +13,11 @@ bound on the blind spot.
 In practice the confidence is binned into $J$ bins, and inside each bin the
 inputs are split into $K$ groups by a statistic $R$ that predicts
 correctness. Such a statistic is correlated with the confidence, also inside
-a bin. The groups then have different confidence distributions, and two
-things go wrong. The between-group variance of accuracy
+a bin. The groups then have different confidence distributions, with two
+consequences. The between-group variance of accuracy
 contains the slope of the reliability curve across the bin, so it is positive
-even when $\GL=0$. And a reweighting of the groups moves confidence mass inside
-the bin, so it is not invisible to a monitor with a finer histogram.
+even when $\GL=0$. A reweighting of the groups also moves confidence mass
+inside the bin, where a monitor with a finer histogram detects it.
 
 We remove both problems by construction. Each of the $J$ coarse bins is cut into
 $m$ fine bins of equal mass. Inside every fine bin the inputs are sorted by $R$
@@ -64,8 +64,8 @@ played no part in choosing them. The result is a concrete covariate shift of
 real held-out data, for which we report the realised accuracy change with a
 bootstrap interval, the Kolmogorov--Smirnov distance between the reweighted and
 the original confidences, and the change of each confidence-based accuracy
-estimate. Unlike the estimate~\eqref{eq:debiased}, the stress test cannot be
-inflated by noise: weights fitted to noise do not lower held-out accuracy. In
+estimate. Sampling noise in the cell table does not produce an effect here: weights
+fitted to noise do not lower held-out accuracy in expectation. In
 the \emph{exact} variant the weights are chosen per (fine bin, group) cell,
 with the accuracies of the coarse cells, the group shares of the unlabelled
 evaluation sample and one constraint per fine bin, so that the 100-bin
@@ -78,7 +78,7 @@ The estimate~\eqref{eq:debiased} is a quadratic function of many cell
 accuracies, and a guarantee that covers every cell at once is weak: with
 simultaneous Clopper--Pearson intervals~\cite{clopper1934use} it is close to
 zero for a 100-bin monitor (Appendix~\ref{app:certificate}). A cruder
-population quantity that is a single average can be certified from far fewer
+population quantity that is a single average can be bounded with far fewer
 labels. Let $M$ be the bin index of a histogram monitor and $H=H(X)\in[0,1]$
 any score that the monitor does not record; below, $H=1$ if a second model
 predicts the same class. Write $\theta_H=\E_P[\Cov_P(C,H\mid M)]$ and
@@ -130,15 +130,14 @@ variant, without (Appendix~\ref{app:witness}). The guarantee needs
 independent rows, or labels drawn at random from a fixed pool
 (Proposition~\ref{prop:pool}), and concerns targets with the source histogram.
 
-\paragraph{A one-directional diagnostic.} The grouping loss $\GL_Q$ governs
-the worst case and is not observed. Three quantities stand in for it. The
-part $\GL^R$ that one statistic $R$ explains is a lower bound at the
-population level; its estimate $\widehat{\GL}{}^R$ is a point estimate that
-can err in either direction; the witness bound is a one-sided confidence
-bound along one score $H$. All three are read in one direction only: a large
-value is evidence that accuracy can move unseen; a small value is \emph{not}
+\paragraph{A one-directional diagnostic.} Three quantities stand in for the
+unobserved $\GL_Q$: the part $\GL^R$ that one statistic $R$ explains, a lower
+bound at the population level; its estimate $\widehat{\GL}{}^R$, which can
+err in either direction; and the witness bound, a one-sided confidence bound
+along one score $H$. Each is read in one direction only: a large value is
+evidence that accuracy can move unseen, and a small value is \emph{not}
 evidence of safety, because $\GL-\GL^R$ is constrained only by the upper
-bracket $\mu(1-\mu)$. Section~\ref{sec:natural} contains such a case.
+bracket $\mu(1-\mu)$ (Section~\ref{sec:natural} contains such a case).
 
 Algorithm~\ref{alg:main} in Appendix~\ref{app:estimator} summarises the
 steps. The whole procedure runs on cached model outputs; for 50{,}000 validation

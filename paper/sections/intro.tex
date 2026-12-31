@@ -59,14 +59,16 @@ the transfer of the source reliability curve achieves it. For larger $\rho$ we
 give the exact interval of possible accuracies and the minimax estimator, which
 in general is no longer the reliability transfer
 (Theorem~\ref{thm:interval}). Grouping loss was introduced as the component of a proper scoring loss
-that calibration error misses. Our result gives it an operational role: it is
-the exact rate at which shift hidden from a score monitor converts into
-accuracy error.
+that calibration error misses. Our result gives it an operational role: its
+square root is the largest accuracy change per unit of $\sqrt\rho$ that a
+score monitor cannot see, exactly for $\rho\le\GL$ and as an upper bound
+beyond.
 
 The same statement holds for any statistic that a monitor logs, which yields a
 design rule (Proposition~\ref{prop:bracket}): logging an additional statistic
-$R$ reduces the squared blind-spot coefficient by exactly the grouping loss
-that $R$ explains, a quantity measurable on labelled source data.
+$R$ reduces the squared blind-spot coefficient by the grouping loss that $R$
+explains, a quantity measurable on labelled source data (exactly so for
+targets on which $R$ is distributed inside score levels as on the source).
 Section~\ref{sec:estimation} turns this into a procedure that needs only
 labelled source data and cached model outputs. Its main technical point is
 \emph{score-balanced groups}: inside confidence bins, every group has the same
@@ -77,24 +79,24 @@ the estimate, which is then positive even for a classifier with no grouping
 loss at all.
 
 \paragraph{Evidence.}
-Section~\ref{sec:experiments} reports studies whose predictions and thresholds
-were fixed in a dated protocol before each analysis was run. Four findings
-carry the paper.
+The studies of Section~\ref{sec:experiments} follow a dated protocol that
+fixed \PredTotal{} predictions and their thresholds before the corresponding
+outcomes were computed. We summarise four findings.
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
 \item \emph{Accuracy falls while the monitored histogram is exactly
 unchanged.} For all 18 ImageNet classifiers a reweighting of held-out images
 with $\rho=0.1$ lowers accuracy, by \ExactMinTenth{} to \ExactMaxTenth{}
 points, while every bin of the 100-bin confidence histogram keeps its mass to
 machine precision.
-\item \emph{Part of the blind spot is certified from labelled data.} With
+\item \emph{Part of the blind spot has a finite-sample guarantee.} With
 agreement between the classifier and a second model as auxiliary score, the
 witness bound guarantees at $\rho=0.1$ an unseen change of at least one point
 for \WValFixedOne{} of 18 classifiers on the validation set on which it was
 developed, and for \WConfOne{} of 14 classifier--population pairs analysed
 after the procedure and its predictions were fixed; a cell-wise
 Clopper--Pearson bound reaches one point for none.
-\item \emph{Under natural shift the within-score part is a large share of the
-accuracy change.} Over \NPairs{} classifier--target pairs (ImageNet-C,
+\item \emph{Under natural shift the within-score part amounts to several
+accuracy points.} Over \NPairs{} classifier--target pairs (ImageNet-C,
 ImageNetV2, ImageNet-Sketch) its median size is \NMedI{} points; on ImageNetV2
 it is \NVtwoShare\% of the accuracy drop. For tumour detection moved to two
 unseen hospitals it is \CamShare\% of the drop, with a 95\% interval of
@@ -103,15 +105,14 @@ the same with a 1{,}000-bin histogram.
 \item \emph{Source-side estimates can understate the blind spot badly.} With
 known answers, a statistic learned from the classifier's own features captures
 \KCapLo--\KCapHi\% of the grouping loss, and under the hospital shift it
-finds almost none where the within-score part is the largest we observed. A
+finds almost none although two thirds of the accuracy drop are within-score. A
 second model's output removes \IncPartner\% of the within-score part on 75
 ImageNet-C domains but \CamPartner--\CamMxBothMeanRed\% under the hospital
 shift.
 \end{itemize}
-We
-propose no new accuracy estimator; average thresholded confidence has a lower
-median error than the reliability transfer on natural shifts, for a reason
-the decomposition makes explicit (Section~\ref{sec:natural}). All \PredTotal{} predictions and their outcomes,
+On natural image shifts average thresholded confidence has a lower mean
+absolute error than the reliability transfer; the decomposition shows why,
+and where this reverses (Section~\ref{sec:natural}). All predictions and their outcomes,
 including the \PredNot{} that did not hold, are listed in
 Appendix~\ref{app:predictions}; none of the failures concerns the theory.
 

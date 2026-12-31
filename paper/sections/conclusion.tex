@@ -4,8 +4,7 @@
 \paragraph{Limitations.}
 \emph{The lower bracket is loose.} Its estimate captured
 \KCapLo--\KCapHi\% of the true grouping loss in the known-answer study, does
-not rank classifiers, and was close to zero on the histopathology task; a
-small estimate is not evidence of safety.
+not rank classifiers, and was close to zero on the histopathology task.
 \emph{The budget $\rho$ is not observable}; the user chooses a range for it.
 \emph{Covariate shift.} If labelling changes as well, the within-score part
 contains a term that no statistic of the inputs can see, as on the tabular
@@ -16,8 +15,9 @@ and we have no deployment stream with naturally arriving labels. The witness bou
 which alone it then speaks) and a score fixed in advance, concerns targets with the source histogram, and needs thousands of labels.
 
 \paragraph{Conclusion.}
-What a confidence monitor cannot see has an exact description: under covariate
-shift the unseen accuracy change is at most $\sqrt{\rho\,\GL}$, attained for
-$\rho\le\GL$, and part of it can be certified from labelled data. In
-practice: report the accuracy estimate with its sensitivity band, and run the
-stress test and the witness bound on validation data.
+Under covariate shift the accuracy change that a confidence monitor cannot
+see is at most $\sqrt{\rho\,\GL}$, attained for $\rho\le\GL$, and the part of
+it along one auxiliary score has a finite-sample lower bound. We recommend
+reporting label-free accuracy estimates with the lower-bracket band, a
+minimum width, and running the stress test and the witness bound on
+validation data.

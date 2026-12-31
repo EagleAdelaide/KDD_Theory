@@ -546,7 +546,7 @@ smaller. (iii)~Labelled fitting on 25{,}000 further labels, as in
 Table~\ref{tab:witnesssize}. From 1{,}000 to 5{,}000 labels, fitting without
 labels gives counts at least as large as the equal split; at 10{,}000 the
 equal split gives more.
-These analyses followed a further critical reading and carry no prediction;
+These analyses were made after the confirmation and carry no prediction;
 the rule for fitting without labels had also been tried on the three
 populations of the confirmation (first direction: one point for
 \WNolSkOne{} of 6 classifiers on ImageNet-Sketch, \WNolVtwoOne{} of 6 on
@@ -577,7 +577,7 @@ The agreement rate, $r=q$, gives $d=0$ and loses
 $\tfrac14\E_P(q-\mu)^2$. The identity concerns the population target; in a
 finite sample the estimated $p$ and $q$ add their own error.
 
-The zero offset was proposed in a further critical reading, after the
+The zero offset was introduced after the
 confirmation above, and the comparison on the data of
 Table~\ref{tab:witnessoffset} marked $\dagger$ carries no prediction. In the
 first split direction of ImageNet-C the plain bound reaches one point for
@@ -601,8 +601,8 @@ We fixed this rule and four predictions (tenth amendment; W13 to W16) and
 applied them to populations on which no witness bound had been computed
 (one direction; lower part of Table~\ref{tab:witnessoffset}): the six tumour
 classifiers on the two unseen hospitals and on held-out source patches, each
-with the next classifier as second model, and the two income models on 50
-further populations. All four held. On the hospitals the bound with $d=0$
+with the next classifier as second model, and the two income models on the 50
+other populations of the tabular task. All four held. On the hospitals the bound with $d=0$
 is larger for \WOffHospZeroWin{} of 12 pairs, which is the predicted
 minimum; for the other \WOffHospTie{} both bounds are zero. On the income
 populations the two bounds differ in \WOffStDiffer{} pairs and $r=p$ gives
@@ -944,17 +944,17 @@ its replication on the 75 ImageNet-C domains (predictions M5 to M8) after a
 complete draft of the paper existed and before any feature of the classifiers
 on those domains had been extracted; each new confidence was required to agree
 with the one cached for Section~\ref{sec:natural}, which held for all
-\IncIntegAll{} classifier--domain pairs. Amendment~4 was written after a
-critical reading of the complete draft. It records three checks on the results
+\IncIntegAll{} classifier--domain pairs. Amendment~4 was written after an
+internal review of the complete draft. It records three checks on the results
 of Section~\ref{sec:monitor} that had been computed from existing result files
 and are reported as not pre-specified, and it adds the exact stress test
 (predictions S4a to S4c) and the selection among second models (P1 to P3)
 before either was computed. Amendment~5 added the histopathology task
 (predictions C1 to C5) with its training recipe, classifiers and settings
-before the data were opened. Amendment~6 followed a second critical reading. It
+before the data were opened. Amendment~6 followed a second review. It
 adds, for that task, intervals that resample slides and patients, the
 leave-one-slide-out check and the comparison at matched resolution
-(predictions C6 to C11). Two results that the reader had computed from the
+(predictions C6 to C11). Two results computed during that review from the
 released logits were known when it was written (the within-score part for 20
 to 1{,}000 bins, and the error of the 100-bin transfer on the splits of the
 study); they are reproduced and carry no prediction. Amendment~7 added the
@@ -962,11 +962,11 @@ witness bound (Appendix~\ref{app:witness}; predictions W1 to W6); the results
 on the ImageNet validation set were known when it was written and carry no
 prediction. Amendment~8 added the size of the bound (predictions W7 to W9),
 with the planning formula developed on the validation set. Amendment~9
-corrected the count of labels, recorded four analyses of a further critical
-reading that were known when it was written, and fixed the rule for fitting
+corrected the count of labels, recorded four analyses from a further review
+whose results were known when it was written, and fixed the rule for fitting
 without labels with predictions W10 to W12 for ImageNet-C. Amendment~10
 corrected three statements, stored the outputs of the income models, recorded
-the comparison of offsets of a further critical reading, and fixed the
+the post hoc comparison of offsets, and fixed the
 combined rule with predictions W13 to W16 for tumour detection and 50 income
 populations. Amendment~11 recorded, without predictions, the statement for a
 fixed pool of rows and the sensitivity of W13. The code release contains the protocol as frozen and
@@ -1046,7 +1046,8 @@ statistic grows from 20\% to 30\% of every confidence level
 ($\rho\approx0.06$), accuracy can move by \ExHiBand{} points for the v2 weights
 and by \ExLoBand{} for the v1 weights with no change in the confidence
 histogram; the one-point robustness values are $\rho\le\ExHiRobust$ and
-$\rho\le\ExLoRobust$. These are lower brackets along one statistic.
+$\rho\le\ExLoRobust$. Both numbers use the lower bracket along one statistic: the band is a
+minimum width and the robustness value an upper bound.
 Temperature scaling lowers
 $\widehat{\GL}{}^R$ for \TsLower{} of 18 classifiers (median factor
 \TsRatio); for more than two classes it is not a monotone map of the

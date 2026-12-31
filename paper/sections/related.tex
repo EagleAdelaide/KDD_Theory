@@ -39,14 +39,14 @@ models for weighting estimators~\cite{huang2025variance} and
 omitted-variable-bias bounds with robustness
 values~\cite{cinelli2020making,chernozhukov2021long}, which bound a bias by a
 product of two strengths of an unobserved variable.
-Specific here: one factor is a property of the classifier that source labels
+In our setting one factor is a property of the classifier that source labels
 bracket, and the bound is attained by a shift the monitor cannot see.
 Decompositions of a performance change into covariate and conditional
 parts~\cite{cai2023diagnosing,liu2023need,kitagawa1955} need target labels.
 The witness bound rests on an expected conditional covariance, a functional
 studied in semiparametric statistics~\cite{robins2009semiparametric}, and on standard tools: a product
 bound for bounded variables~\cite{waudbysmith2024estimating} and an infimum
-over nuisance parameters~\cite{wasserman2020universal}. Our use of it is to
+over nuisance parameters~\cite{wasserman2020universal}. We use it to
 construct two shifts with the same monitored histogram and to turn one pooled
 lower confidence bound on the covariance into a finite-sample lower bound on
 the worst-case error for every budget. Drift

@@ -5,7 +5,8 @@
 designs, thresholds and \PredTotal{} predictions; it was frozen, with a
 timestamp and a hash, before the corresponding outcomes were computed, and eleven
 dated amendments are recorded in it (Appendix~\ref{app:predictions}). Every
-prediction is reported as held or not held.
+prediction is reported as held or not held; analyses that carry no
+prediction are descriptive or post hoc.
 
 \begin{sloppypar}\paragraph{Classifiers and data.} We use 18 public ImageNet-1K
 classifiers~\cite{deng2009imagenet}: six \emph{primary} ones (two ResNet-50
@@ -30,7 +31,7 @@ accuracy on source~\cite{garg2022leveraging}; \TR{} averages the source
 reliability curve, on 100 equal-mass bins, over the target confidence
 histogram.\end{sloppypar}
 
-\subsection{Does the estimate match the theoretical quantity?}
+\subsection{Known-answer check of the estimator}
 \label{sec:known}
 
 The quantity in Theorem~\ref{thm:blind} involves the unobserved $\eta$. To
@@ -55,9 +56,8 @@ own features captures between \KCapLo\% and \KCapHi\% of $\GL$, and less than
 10\% for \KCapBelowTen{} of the 12 student--teacher pairs. We had predicted
 10--60\%; this prediction failed. A second one failed with it: across the 12
 pairs, estimated $\GL^R$ does not rank the classifiers by their true $\GL$
-(rank correlation $\KRank$; predicted at least 0.6). The population quantity
-$\GL^R$ is a lower bracket of $\GL$; its estimate can err in either direction
-and should not be used to compare the blind spots of different classifiers.
+(rank correlation $\KRank$; predicted at least 0.6). The estimate should
+therefore not be used to compare the blind spots of different classifiers.
 
 
 \subsection{Stress test on held-out labels}
@@ -94,16 +94,15 @@ realised accuracy change is negative for all 18 classifiers, and its bootstrap
 interval excludes zero for \StressCIexcl{} of them at $\rho=0.1$ (median
 $-$\StressMedTenth{} points; up to $-$\StressMaxOne{} at $\rho=1$). The
 realised change is \StressRatioMed{} of $\sqrt{0.1\,\widehat{\GL}{}^R}$ in the
-median, so the estimate predicts what happens on held-out labels.
+median, so most of the estimated change is realised on held-out labels.
 
 \emph{What the confidence monitor sees.} These weights keep the 20 coarse bin
 masses exactly and, because the groups were balanced on other data, the fine
 bin masses up to sampling error: over all classifiers, splits and budgets up to
 one, the Kolmogorov--Smirnov distance between the reweighted and the original
 confidences is at most \KSmax, and AC (with it DoC), ATC and \TR{} change by at
-most \EstMoveMax{} points (Figure~\ref{fig:blindspot}). To remove the
-qualification we ran the exact variant, specified before
-it was computed. The largest change of a fine-bin mass is then
+most \EstMoveMax{} points (Figure~\ref{fig:blindspot}). The exact variant, specified before it was computed, removes this
+qualification: the largest change of a fine-bin mass is
 $\ExactFineDev$, so the 100-bin histogram of the held-out sample and \TR{} do
 not move at all. The accuracy changes are the same: negative for all 18
 classifiers with intervals excluding zero for \ExactCIexcl, a median of
@@ -126,10 +125,10 @@ is at least one point for \WSkOne{} of 6 classifiers on ImageNet-Sketch and
 for \WVtwoOne{} of 6 on ImageNetV2, positive for both income models, and
 zero in all 14 pairs when the score is replaced by random bits. On the
 \WIncPairs{} classifier--domain pairs of ImageNet-C, with 5{,}000 labelled
-images each, it is at least one point for \WIncOne.
+images each, it is at least one point for \WIncOne{} (no prediction).
 
-\emph{Label budget.} Counting the labels of both halves and splitting them
-equally, the plain (adaptive) bound reaches one point on the validation set
+\emph{Label budget.} The counts of this paragraph are post hoc. Counting the
+labels of both halves and splitting them equally, the plain (adaptive) bound reaches one point on the validation set
 for \WBudD{} (\WBudAdD) of 18 classifiers with 5{,}000 labels, for \WBudE{}
 (\WBudAdE) with 10{,}000 and for none with 1{,}000. A finer monitor needs
 more labels, the term $B/n$ of Proposition~\ref{prop:size}: with 2{,}500
@@ -149,7 +148,7 @@ zero offset) raises \WNolIncFirstOne{} to \WOffIncZero, above labelled
 fitting with twice the labels (\WOffIncLab), and lowers the bound on the
 income task. The larger of the two bounds, each at half the level, needs no
 choice. Fixed with four predictions that all held and applied to tumour
-detection and 50 further income populations, it stayed positive in
+detection and the 50 other income populations, it stayed positive in
 \WOffCombPos{} of the \WOffCombBase{} pairs with a positive single bound and
 reached one point in \WOffCombOne{} of 118 pairs, all at the two unseen
 hospitals (Table~\ref{tab:witnessoffset}). Patches of one slide are
@@ -217,7 +216,9 @@ Target & Pairs & $D$ & $V$ & $I$ & $I<0$ (\%) & AC & DoC & ATC & \TR & $\rho_{\m
 \end{figure}
 
 On a labelled target $D=V+I$ is computed directly: $V$ from the source
-reliability curve and the target confidences, $I$ as the remainder.
+reliability curve and the target confidences, $I$ as the remainder. The split
+holds for any target; $I$ is a reweighting inside score levels only under
+Assumption~\ref{ass:cov}.
 Table~\ref{tab:natural} and Figure~\ref{fig:natural} summarise
 \NPairs{} pairs of a primary classifier and an image target, and 100 pairs of a
 tabular model and a target.
@@ -250,7 +251,7 @@ is negative the offset helps (mean error \NAtcWhenNeg{} against
 points against \NTrWhenPos. Its advantage is a prior about the sign of the
 blind-spot term, which the confidences cannot confirm.
 
-\emph{An independent dataset.} To leave ImageNet we fine-tuned six
+\emph{An independent dataset.} We fine-tuned six
 classifiers for tumour detection on
 Camelyon17-WILDS~\cite{koh2021wilds,bandi2019detection}, whose targets are two
 hospitals unseen in training (eleven predictions,
@@ -267,9 +268,10 @@ pairs (predicted: 8; 12 with patches resampled), and the part stays negative
 whichever slide is removed for all \CamLooNeg. The share of \CamShare\% has
 an interval of \CamShareLo--\CamShareHi\%.
 
-\emph{Resolution of the monitor.} The result is not produced by coarse bins:
-the mean within-score part is \CamBinsTwenty{} points with 20 bins,
-\CamBinsHundred{} with 100 and \CamBinsThousand{} with 1{,}000.
+\emph{Resolution of the monitor.} A finer histogram leaves most of the
+within-score part in place: its mean is \CamBinsTwenty{} points with 20 bins,
+\CamBinsHundred{} with 100 and \CamBinsThousand{} with 1{,}000 (no
+prediction).
 
 \emph{The source-side tools say little here.} The learned statistic has
 almost no grouping loss ($\sqrt{\GL^R}\le\CamGLHi$ points), and the exact
@@ -282,8 +284,8 @@ the learned statistic by $\CamMxLearnedRed$\% (both predicted below 10\%).
 In every variant, pre-specified or not,
 at least \CamMxLeft\% of the within-score part remains
 (Appendix~\ref{app:tables}). This is the case announced in
-Section~\ref{sec:estimation}: the source estimate is close to zero where the
-blind spot is largest.
+Section~\ref{sec:estimation}: the source estimate is close to zero on a task
+where two thirds of the accuracy drop are within-score.
 
 \emph{Tabular task.} For income prediction the within-score part is at least
 one point in \TLrShare\% of the targets for logistic regression and
@@ -292,14 +294,14 @@ shift changes the label given the features~\cite{liu2023need}, outside
 Assumption~\ref{ass:cov}; accordingly the learned statistic does not reduce
 the error of \TR{} ($\TLrRed$\% and $\TGbRed$\%; predicted at least 20\%).
 
-\subsection{What does an additional statistic buy?}
+\subsection{Adding a statistic to the monitor}
 \label{sec:monitor}
 
 
 By Proposition~\ref{prop:bracket}(ii), logging a statistic shrinks the
 squared blind-spot coefficient by its source-side $\GL^R$. Whether a
 statistic with larger $\GL^R$ also removes more of the within-score part on
-real targets is an empirical question. The candidates: predictive entropy, top-two margin, the learned statistic of
+real targets is an empirical question. The candidates are predictive entropy, top-two margin, the learned statistic of
 Section~\ref{sec:estimation}, the probability that a fixed second classifier
 assigns to the predicted class, and the learned statistic refitted with that
 probability. On a

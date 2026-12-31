@@ -126,12 +126,12 @@ The content specific to monitoring is in (ii) and (iii) and in what the
 constant turns out to be: the worst case is reached by a covariate shift that
 the monitor cannot distinguish from no within-level shift at all, for any
 movement of the score distribution, and the constant is a quantity known from
-the calibration literature. Note the range: $\rho\le\GL_Q$ is a sufficient
-condition that needs no knowledge of $\eta$ beyond $\GL_Q$; the exact range
-is given in Theorem~\ref{thm:interval}. Three consequences follow.
+the calibration literature. The condition $\rho\le\GL_Q$ is sufficient and
+requires no knowledge of $\eta$ beyond $\GL_Q$; Theorem~\ref{thm:interval}
+gives the exact range. Three consequences follow.
 
 \emph{No score-only estimator does better in the worst case.} AC, DoC, ATC
-and \TR{} are all $S$-only. By part~(iii) none of them, and no cleverer
+and \TR{} are all $S$-only. By part~(iii) none of them, and no other
 function of the confidences, has a worst-case error below
 $\sqrt{\rho\,\GL_Q}$; \TR{} is the one shown to attain it. Only a restriction
 on the shift or a richer statistic can lower the bound.
@@ -140,22 +140,23 @@ on the shift or a richer statistic can lower the bound.
 analysis for unobserved confounding~\cite{huang2025variance}, $T(Q_M)$ can be reported with the band
 $\pm\sqrt{\rho\,\GL_Q}$ for a range of $\rho$, or with a \emph{robustness value}:
 the estimate is within $\varepsilon$ of the target accuracy for every shift with
-\begin{equation}
-  \rho\;\le\;\rho^\ast(\varepsilon)=\varepsilon^2/\GL_Q .
-\end{equation}
+$\rho\le\rho^\ast(\varepsilon)=\varepsilon^2/\GL_Q$.
 Conversely, if labels later reveal a within-score part $I$, the shift must have
-had $\rho\ge I^2/\GL_Q$.
+had $\rho\ge I^2/\GL_Q$. Because $\GL_Q$ is not observed, these statements
+are used with the brackets of Proposition~\ref{prop:bracket}: a lower bracket
+in place of $\GL_Q$ gives a minimum width of the band and an upper bound on
+$\rho^\ast$, and the upper bracket gives a lower bound on $\rho$.
 
-\emph{Calibration does not shrink the blind spot.} Recalibration replaces $S$
-by a monotone function of $S$. If the function is strictly increasing the levels
-of the statistic, and hence $\GL$, are unchanged.
+\emph{Monotone recalibration leaves the blind spot unchanged.} A
+recalibration map that is a strictly increasing function of $S$ keeps the
+levels of the statistic and hence $\GL$. Temperature scaling of a multi-class
+classifier is not such a map (Appendix~\ref{app:tables}).
 
 \subsection{Any budget: identification interval}
 
-The condition $\rho\le\GL_Q$ of Theorem~\ref{thm:blind} is sufficient, not
-necessary: the square-root bound is attained as long as the affine tilt
-$1\pm\sqrt{\rho/\GL_Q}\,(\eta-\mu(M))$ is non-negative, which depends on the
-range of $\eta$ inside levels. If $\eta$ is $0$ or $1$ with equal probability at
+The square-root bound of Theorem~\ref{thm:blind} is attained as long as the
+affine tilt $1\pm\sqrt{\rho/\GL_Q}\,(\eta-\mu(M))$ is non-negative, which
+depends on the range of $\eta$ inside levels. If $\eta$ is $0$ or $1$ with equal probability at
 every level, then $\GL_Q=1/4$ and the bound is attained up to $\rho=1$. Beyond
 that range the affine tilt would need negative weights and the bound is not
 attained, but what can be said is still exact. For a target
@@ -223,17 +224,17 @@ shifts whose tilt depends on the input only through $(M,R)$.
 \end{proposition}
 
 \noindent
-The upper bracket in~(i) needs only the reliability curve; it is attained when
-labels are a deterministic function of the input, and it is typically far
-above the truth. The lower bracket is the object we estimate: for a discrete
-$R$ it is the between-group variance of accuracy inside a level. By~(iii) it is
-not merely a bound: shifts along $R$ are legitimate covariate shifts, so
-$\sqrt{\rho\,\GL^{R}_Q}$ is an accuracy change that can actually occur unseen
+The upper bracket in~(i) needs only the reliability curve; it equals $\GL$ when
+labels are a deterministic function of the input, and the extremal tilt of
+Theorem~\ref{thm:blind} then separates correct from incorrect predictions. The lower bracket is the object we estimate: for a discrete
+$R$ it is the between-group variance of accuracy inside a level. By~(iii) this
+bracket is attained by shifts along $R$, which are covariate shifts: an
+accuracy change of $\sqrt{\rho\,\GL^{R}_Q}$ can occur unseen
 (for $\rho\le\GL^R_Q$, as in Theorem~\ref{thm:blind}).
 
-Part~(ii) concerns a design question. A team that can afford to log one more
-statistic, such as the entropy of the prediction, an embedding-based score or
-the output of a second model, wants to know which one helps most. Logging $R$
+Part~(ii) bears on a design question: which additional statistic, such as the
+entropy of the prediction, an embedding-based score or the output of a second
+model, should a monitor log? Logging $R$
 turns the monitor statistic into $(M,R)$ and, for targets on which $R$ is
 distributed inside levels as on source, lowers the squared blind-spot
 coefficient by exactly $\GL^{R}$, a source quantity. This is a worst-case
