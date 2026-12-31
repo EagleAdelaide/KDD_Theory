@@ -1,0 +1,16 @@
+{
+  "model": "convnext_tiny",
+  "seed": 20270301,
+  "epochs": 2,
+  "batch": 256,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "steps": 2362,
+  "final_train_loss": 0.01805483625503257,
+  "acc_heldout_source": 0.9937425506555423,
+  "acc_hospital1": 0.924822369928948,
+  "acc_hospital2": 0.9332541679403673,
+  "seconds_train": 156.89294266700745,
+  "seconds_total": 178.72452640533447,
+  "gpu": "NVIDIA A100-SXM4-40GB"
+}

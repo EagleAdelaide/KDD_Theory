@@ -1,0 +1,134 @@
+\section{Introduction}
+
+A classifier in production rarely receives labels at the rate at which it
+receives inputs. Monitoring therefore relies on what is available for every
+input: the classifier's own outputs. Two practices are standard. Drift monitors
+compare the distribution of a score, usually the confidence, with its
+distribution at validation time, using the population stability index or a
+Kolmogorov--Smirnov test~\cite{yurdakul2020statistical,rabanser2019failing,gama2014survey}.
+Label-free accuracy estimators go one step further and turn the confidences of
+unlabelled target data into an estimate of target accuracy: average
+confidence~\cite{hendrycks2017baseline}, difference of
+confidences~\cite{guillory2021predicting}, and average thresholded
+confidence~\cite{garg2022leveraging} are simple, widely used and often accurate.
+
+All of these read the target population through one object, the distribution of
+a score. This paper asks what that object cannot show. Consider a deployment in
+which, at every confidence level, a subgroup of inputs on which the classifier
+is less accurate becomes more common. The confidence histogram does not change
+at all. Every drift statistic computed from it stays at zero and every
+confidence-based accuracy estimate stays where it was, while the accuracy
+falls. Figure~\ref{fig:blindspot} shows such a case constructed from real
+held-out data. It is well understood that accuracy cannot be estimated from
+unlabelled data without assumptions~\cite{garg2022leveraging}. The questions we
+address are quantitative: \emph{how large} can the unseen change be for a shift
+of a given size, \emph{which property of the classifier} decides this, and
+\emph{can that property be measured before deployment}?
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_blindspot.pdf}
+  \caption{A shift that confidence monitoring cannot see. Held-out ImageNet
+  validation images are reweighted for a ResNet-50 (v2 weights) with weights
+  computed from other images (within-score budget $\rho=0.3$).
+  (a)~The confidence distribution before and after is the same curve.
+  (b)~Accuracy at each of 20 confidence levels falls; overall accuracy drops
+  from \FigAcc\% to \FigAccW\%, and mean confidence changes by \FigConfMove{}
+  points.}
+  \Description{Two panels. Left: two cumulative distribution curves of
+  confidence that coincide. Right: two reliability curves; the reweighted one
+  lies below the original at every confidence level.}
+  \label{fig:blindspot}
+\end{figure}
+
+\paragraph{Summary of results.}
+We work under covariate shift: the target differs from the source in which
+inputs occur, not in how an input is labelled. Section~\ref{sec:theory} shows
+that the accuracy change then splits exactly into two parts. The \emph{visible
+part} is what the source reliability curve predicts for the target's score
+distribution; it is computable without target labels. The \emph{within-score
+part} comes from changes in the mix of inputs inside score levels. Our main
+result (Theorem~\ref{thm:blind}) bounds the within-score part by
+$\sqrt{\rho\,\GL}$. Here $\rho$ is the average chi-square divergence between
+target and source inside score levels, and $\GL$ is the \emph{grouping loss}:
+the variance, among inputs that receive the same score, of the probability that
+the classifier is correct~\cite{kull2015novel,perezlebel2023grouping}. For $\rho\le\GL$ the bound is attained for every score distribution, in both
+directions: an estimator which sees the target only through the score
+distribution then cannot have a worst-case error below $\sqrt{\rho\,\GL}$, and
+the transfer of the source reliability curve achieves it. For larger $\rho$ we
+give the exact interval of possible accuracies and the minimax estimator, which
+in general is no longer the reliability transfer
+(Theorem~\ref{thm:interval}). Grouping loss was introduced as the component of a proper scoring loss
+that calibration error misses. Our result gives it an operational role: it is
+the exact rate at which shift hidden from a score monitor converts into
+accuracy error.
+
+The same statement holds for any statistic that a monitor logs, which yields a
+design rule (Proposition~\ref{prop:bracket}): logging an additional statistic
+$R$ reduces the squared blind-spot coefficient by exactly the grouping loss
+that $R$ explains, a quantity measurable on labelled source data.
+Section~\ref{sec:estimation} turns this into a procedure that needs only
+labelled source data and cached model outputs. Its main technical point is
+\emph{score-balanced groups}: inside confidence bins, every group has the same
+share of every fine confidence bin, so that a reweighting of groups leaves a
+fine confidence histogram unchanged (exactly so in a variant with one
+constraint per fine bin). Without this, movement across score levels inflates
+the estimate, which is then positive even for a classifier with no grouping
+loss at all.
+
+\paragraph{Evidence.}
+Section~\ref{sec:experiments} reports studies whose predictions and thresholds
+were fixed in a dated protocol before each analysis was run. Four findings
+carry the paper.
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \emph{Accuracy falls while the monitored histogram is exactly
+unchanged.} For all 18 ImageNet classifiers a reweighting of held-out images
+with $\rho=0.1$ lowers accuracy, by \ExactMinTenth{} to \ExactMaxTenth{}
+points, while every bin of the 100-bin confidence histogram keeps its mass to
+machine precision.
+\item \emph{Part of the blind spot is certified from labelled data.} With
+agreement between the classifier and a second model as auxiliary score, the
+witness bound guarantees at $\rho=0.1$ an unseen change of at least one point
+for \WValFixedOne{} of 18 classifiers on the validation set on which it was
+developed, and for \WConfOne{} of 14 classifier--population pairs analysed
+after the procedure and its predictions were fixed; a cell-wise
+Clopper--Pearson bound reaches one point for none.
+\item \emph{Under natural shift the within-score part is a large share of the
+accuracy change.} Over \NPairs{} classifier--target pairs (ImageNet-C,
+ImageNetV2, ImageNet-Sketch) its median size is \NMedI{} points; on ImageNetV2
+it is \NVtwoShare\% of the accuracy drop. For tumour detection moved to two
+unseen hospitals it is \CamShare\% of the drop, with a 95\% interval of
+\CamShareLo--\CamShareHi\% when whole slides are resampled, and the share is
+the same with a 1{,}000-bin histogram.
+\item \emph{Source-side estimates can understate the blind spot badly.} With
+known answers, a statistic learned from the classifier's own features captures
+\KCapLo--\KCapHi\% of the grouping loss, and under the hospital shift it
+finds almost none where the within-score part is the largest we observed. A
+second model's output removes \IncPartner\% of the within-score part on 75
+ImageNet-C domains but \CamPartner--\CamMxBothMeanRed\% under the hospital
+shift.
+\end{itemize}
+We
+propose no new accuracy estimator; average thresholded confidence has a lower
+median error than the reliability transfer on natural shifts, for a reason
+the decomposition makes explicit (Section~\ref{sec:natural}). All \PredTotal{} predictions and their outcomes,
+including the \PredNot{} that did not hold, are listed in
+Appendix~\ref{app:predictions}; none of the failures concerns the theory.
+
+\paragraph{Contributions.}
+(1)~\emph{What a monitor can identify.} An exact decomposition of accuracy
+change under covariate shift, a bound that identifies grouping loss as the
+blind-spot coefficient of any monitor statistic, and, for any budget, the
+exact interval of target accuracies compatible with what the monitor sees,
+with the minimax label-free estimate.
+(2)~\emph{How far accuracy can move unseen.} An estimation procedure with
+score-balanced groups, a held-out stress test that keeps a fine confidence
+histogram exactly unchanged, and a finite-sample lower bound on the blind
+spot of a histogram monitor that needs one auxiliary score, whose level
+does not depend on the number of bins, with a number of labels that
+suffices for i.i.d.\ rows.
+(3)~\emph{Where source-side estimates fall short.} An evaluation
+on 18 ImageNet classifiers and 77 natural image targets, a histopathology task
+with two unseen hospitals and a 50-target tabular task, with a known-answer
+check of the estimator and with the negative results reported. Code, protocol
+and all result files are available at \ArtifactURL.

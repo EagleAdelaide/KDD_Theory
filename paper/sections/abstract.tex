@@ -1,0 +1,25 @@
+\begin{abstract}
+Deployed classifiers are monitored without labels through the distribution
+of a confidence score. How much can accuracy change while that distribution stays
+fixed? Under covariate shift the answer is governed by the grouping loss
+$\GL$, the variance of the probability of a correct prediction among inputs
+with the same score. For a shift of chi-square size $\rho$ inside score
+levels the unseen change is at most $\sqrt{\rho\,\GL}$, and for $\rho\le\GL$
+this is attained, so no estimator that sees only the score
+distribution has a smaller worst-case error; for any $\rho$ we give the exact
+interval of possible accuracies and the minimax estimator. We then make the
+limit a finite-sample statement: from labelled source data and one auxiliary
+score, a single pooled statistic bounds from below the worst-case error of
+every histogram-only estimator, and we derive a number of labels that
+suffices under i.i.d.\ sampling. On populations analysed after the procedure
+was fixed, this bound at $\rho=0.1$ is at least one point for \WSkOne{} of
+6 classifiers on ImageNet-Sketch and \WVtwoOne{} of 6 on ImageNetV2,
+where cell-wise binomial bounds reach one point for none. For 18 ImageNet
+classifiers a reweighting with $\rho=0.1$ lowers accuracy by up to
+\ExactMaxTenth{} points while each of 100 confidence-histogram bins keeps its
+mass exactly, and for tumour detection moved to two unseen hospitals the
+unseen part is \CamShare\% of the accuracy drop (slide-level 95\% interval
+\CamShareLo--\CamShareHi\%). A large witness bound establishes
+susceptibility to shifts the monitor cannot see; a small bound or estimate
+gives no assurance of safety, as the hospital shift shows.
+\end{abstract}

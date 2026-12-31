@@ -1,0 +1,242 @@
+\section{The Blind Spot of a Monitor Statistic}
+\label{sec:theory}
+
+\subsection{Setting}
+
+A classifier maps an input $X$ to a predicted class $\hat y(X)$ and a
+confidence $S=s(X)\in[0,1]$, for instance the largest softmax probability.
+Let $C=\mathbf 1\{\hat y(X)=Y\}$ indicate a correct prediction. The
+\emph{source} distribution $P$ of $(X,Y)$ is the one for which labelled data
+exist; the \emph{target} distribution $Q$ is the deployment population, of which
+only inputs are observed. Accuracy is $\Acc_P=P(C=1)$, and likewise $\Acc_Q$.
+
+A \emph{monitor statistic} is any function $M=m(X)$ of the input that the
+monitoring system records. The leading case is $M=S$; a histogram bin of $S$ or
+a pair such as (confidence, entropy) are other examples. We write $P_M$ and
+$Q_M$ for the distribution of $M$ under source and target. A procedure is
+\emph{$M$-only} if it uses the target only through $Q_M$. Drift statistics on
+the confidence and the accuracy estimators named in the introduction are
+$S$-only.
+
+Three source quantities are central. The \emph{correctness probability} of an
+input is $\eta(x)=P(C=1\mid X=x)$. The \emph{reliability curve} is its average
+at a level of the statistic, $\mu(m)=\E_P[\eta(X)\mid M=m]$. The \emph{grouping
+loss at level $m$} is its variance there,
+\begin{equation}
+  \GL(m)=\Var_P\big(\eta(X)\mid M=m\big).
+\end{equation}
+For $M=S$ and binary outcomes this is the grouping loss
+of~\cite{kull2015novel,perezlebel2023grouping}: it is zero when all inputs with
+the same score are equally likely to be classified correctly, and large when a
+score level mixes easy and hard inputs. Calibration concerns only $\mu$ and is
+silent about $\GL$.
+
+\begin{assumption}[Covariate shift with overlap]
+\label{ass:cov}
+$Q_X$ has a density $r=\mathrm dQ_X/\mathrm dP_X$ with respect to $P_X$, and
+$Q(C=1\mid X=x)=\eta(x)$.
+\end{assumption}
+\noindent
+The assumption says that the target contains the same kinds of inputs in
+different proportions and that labelling is unchanged. It is the standard
+setting in which importance weighting is valid~\cite{shimodaira2000improving};
+Section~\ref{sec:limits} discusses what changes without it.
+
+\subsection{Visible and within-score parts}
+
+Any density ratio factors into a part across levels of $M$ and a part inside
+them. Let $\bar r(m)=\E_P[r(X)\mid M=m]$; this is the density of $Q_M$ with
+respect to $P_M$, the only feature of the shift that an $M$-only procedure can
+see. Where $\bar r>0$ define the \emph{within-level tilt}
+$w(x)=r(x)/\bar r(m(x))$. It averages to one at every level,
+$\E_P[w\mid M]=1$, and describes how the mix of inputs at a level differs
+between target and source.
+
+\begin{lemma}[Decomposition]
+\label{lem:decomp}
+Under Assumption~\ref{ass:cov},
+\begin{equation}
+ \Acc_Q \;=\; \underbrace{\E_{Q_M}\big[\mu(M)\big]}_{T(Q_M)}
+ \;+\;\E_{Q_M}\big[\Delta(M)\big],
+ \label{eq:decomp}
+\end{equation}
+where $\Delta(m)=\E_P\big[(w(X)-1)\,(\eta(X)-\mu(M))\mid M=m\big]$ is the
+covariance, at level $m$, between the tilt and the correctness probability.
+\end{lemma}
+\noindent
+The proof is two lines (Appendix~\ref{app:proofs}). The first term, $T(Q_M)$,
+transfers the source reliability curve to the target distribution of the
+statistic. It can be computed from source labels and unlabelled target data, and
+we call the corresponding estimator \TR. We call $V=T(Q_M)-\Acc_P$ the
+\emph{visible part} of the accuracy change and
+$I=\Acc_Q-T(Q_M)=\E_{Q_M}[\Delta(M)]$ the \emph{within-score part}, so that
+$\Acc_Q-\Acc_P=V+I$. The within-score part vanishes when the tilt is constant
+($w\equiv1$: the shift only moves mass between levels) or when $\eta$ is constant
+at every level ($\GL\equiv0$).
+
+To measure the size of a shift inside levels we use the chi-square divergence
+between the target and source distributions of inputs at a level,
+$\chi^2(m)=\E_P[(w(X)-1)^2\mid M=m]$, and its target average
+\begin{equation}
+  \rho=\E_{Q_M}\big[\chi^2(M)\big],
+\end{equation}
+the \emph{within-score budget} of the shift. As a guide to its scale: if a
+subgroup that makes up 20\% of every level grows to 30\% of every level, then
+$\rho=0.1^2/0.2+0.1^2/0.8\approx0.06$.
+
+\subsection{Main result}
+
+Write $\GL_Q=\E_{Q_M}[\GL(M)]$ for the grouping loss averaged over the target
+distribution of the statistic; like $T(Q_M)$, it depends on the target only
+through $Q_M$.
+
+\begin{theorem}[Blind spot]
+\label{thm:blind}
+Let Assumption~\ref{ass:cov} hold.
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item[(i)] \emph{Bound.} For every shift with within-score budget $\rho$,
+\begin{equation}
+  \big|\Acc_Q-T(Q_M)\big|\;\le\;\sqrt{\rho\,\GL_Q}.
+  \label{eq:bound}
+\end{equation}
+\item[(ii)] \emph{Attainment.} Let $Q_M$ be any distribution of the statistic
+with a density with respect to $P_M$ and with $\GL_Q>0$, and let
+$0\le\rho\le\GL_Q$. There are two targets $Q^{+}$ and $Q^{-}$ that satisfy
+Assumption~\ref{ass:cov}, have this same $Q_M$ and within-score budget $\rho$,
+and have accuracies $T(Q_M)\pm\sqrt{\rho\,\GL_Q}$.
+\item[(iii)] \emph{Minimax.} Consequently, for every $M$-only estimator
+$\widehat A$ and every such $Q_M$ and $\rho$, some target with this $Q_M$ and
+budget at most $\rho$ has $|\widehat A-\Acc_Q|\ge\sqrt{\rho\,\GL_Q}$, and \TR{}
+attains this worst-case error.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Proof idea.} Part~(i) is the Cauchy--Schwarz inequality at each
+level and then across levels. For~(ii) take the tilt $w=1\pm c\,(\eta-\mu(M))$
+with $c=\sqrt{\rho/\GL_Q}\le1$, which favours, at every level, the inputs on
+which the classifier is more (or less) often right; it has budget $\rho$ and
+moves accuracy by $c\,\GL_Q$. Part~(iii) holds because an $M$-only estimator
+returns the same number for $Q^+$ and $Q^-$ (Appendix~\ref{app:proofs}).
+
+\paragraph{Reading the theorem.}
+The inequality in~(i) is elementary; it has the form of omitted-variable-bias
+bounds in sensitivity analysis~\cite{cinelli2020making,chernozhukov2021long},
+with the within-level tilt in the role of the unobserved part of the weights.
+The content specific to monitoring is in (ii) and (iii) and in what the
+constant turns out to be: the worst case is reached by a covariate shift that
+the monitor cannot distinguish from no within-level shift at all, for any
+movement of the score distribution, and the constant is a quantity known from
+the calibration literature. Note the range: $\rho\le\GL_Q$ is a sufficient
+condition that needs no knowledge of $\eta$ beyond $\GL_Q$; the exact range
+is given in Theorem~\ref{thm:interval}. Three consequences follow.
+
+\emph{No score-only estimator does better in the worst case.} AC, DoC, ATC
+and \TR{} are all $S$-only. By part~(iii) none of them, and no cleverer
+function of the confidences, has a worst-case error below
+$\sqrt{\rho\,\GL_Q}$; \TR{} is the one shown to attain it. Only a restriction
+on the shift or a richer statistic can lower the bound.
+
+\emph{A sensitivity statement for accuracy estimates.} As in sensitivity
+analysis for unobserved confounding~\cite{huang2025variance}, $T(Q_M)$ can be reported with the band
+$\pm\sqrt{\rho\,\GL_Q}$ for a range of $\rho$, or with a \emph{robustness value}:
+the estimate is within $\varepsilon$ of the target accuracy for every shift with
+\begin{equation}
+  \rho\;\le\;\rho^\ast(\varepsilon)=\varepsilon^2/\GL_Q .
+\end{equation}
+Conversely, if labels later reveal a within-score part $I$, the shift must have
+had $\rho\ge I^2/\GL_Q$.
+
+\emph{Calibration does not shrink the blind spot.} Recalibration replaces $S$
+by a monotone function of $S$. If the function is strictly increasing the levels
+of the statistic, and hence $\GL$, are unchanged.
+
+\subsection{Any budget: identification interval}
+
+The condition $\rho\le\GL_Q$ of Theorem~\ref{thm:blind} is sufficient, not
+necessary: the square-root bound is attained as long as the affine tilt
+$1\pm\sqrt{\rho/\GL_Q}\,(\eta-\mu(M))$ is non-negative, which depends on the
+range of $\eta$ inside levels. If $\eta$ is $0$ or $1$ with equal probability at
+every level, then $\GL_Q=1/4$ and the bound is attained up to $\rho=1$. Beyond
+that range the affine tilt would need negative weights and the bound is not
+attained, but what can be said is still exact. For a target
+distribution $Q_M$ of the statistic and a budget $\rho$, let $\mathcal W_\rho$ be
+the set of tilts $w\ge0$ with $\E_P[w\mid M]=1$ and
+$\E_{Q_M}[\chi^2(M)]\le\rho$, and define the two \emph{worst-case curves}
+\begin{equation}
+  F^{\pm}(\rho)=\sup_{w\in\mathcal W_\rho}\ \pm\,\E_{Q_M}\big[\Delta(M)\big].
+\end{equation}
+
+\begin{theorem}[Identification interval and minimax estimator]
+\label{thm:interval}
+Let Assumption~\ref{ass:cov} hold and let $Q_M$ have a density with respect to
+$P_M$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item[(i)] The accuracies of the targets with this $Q_M$ and within-score
+budget at most $\rho$ form exactly the interval
+$[\,T(Q_M)-F^-(\rho),\ T(Q_M)+F^+(\rho)\,]$.
+\item[(ii)] $F^\pm$ are concave and non-decreasing with
+$F^\pm(\rho)\le\sqrt{\rho\,\GL_Q}$. If $\GL_Q=0$, then $F^\pm\equiv0$ and the
+interval is the single point $T(Q_M)$ for every budget. If $\GL_Q>0$, equality
+holds exactly when the tilt $1\pm\sqrt{\rho/\GL_Q}\,(\eta-\mu(M))$ is
+non-negative almost surely.
+\item[(iii)] Among $M$-only estimators the smallest worst-case absolute error
+over these targets is $\tfrac12(F^+(\rho)+F^-(\rho))$. It is attained only by the
+midpoint $T(Q_M)+\tfrac12(F^+(\rho)-F^-(\rho))$; \TR{} has worst-case error
+$\max(F^+(\rho),F^-(\rho))$.
+\end{enumerate}
+\end{theorem}
+
+\noindent
+Theorem~\ref{thm:blind} is the case $F^+=F^-=\sqrt{\rho\,\GL_Q}$. Beyond it the
+interval is in general not centred at the reliability transfer: when the
+correctness probability at a level has a longer lower than upper tail, accuracy
+can fall further than it can rise, and the minimax estimate lies \emph{below}
+\TR{}. The optimal tilts are truncated versions of the affine tilt,
+$w=(1\pm(\eta-\nu(M))/2\lambda)_+$, and $F^\pm$ are computed by a
+one-dimensional search. At a single level the curve has a closed form with
+three regimes, the chi-square case of known duality results in distributionally
+robust optimisation~\cite{duchi2021learning,bental2013robust}, and the whole
+curve determines the distribution of $\eta$ at that level, not only its variance
+(Appendix~\ref{app:large}). Every result that we report for a budget outside
+the square-root range uses the exact curves. For the classifiers of
+Section~\ref{sec:experiments}, the plug-in curves along the learned statistic
+are nearly symmetric up to $\rho=1$ (median offset of the midpoint
+\AsymOne{} points) and differ by up to \AsymThreeMax{} points at $\rho=3$.
+
+\subsection{Brackets, and what to log next}
+
+The correctness probability $\eta$ is not observed, so $\GL$ cannot be computed
+directly. It can be bracketed, and the bracket has a practical reading.
+
+\begin{proposition}[Brackets and refinement]
+\label{prop:bracket}
+Let $R=R(X)$ be any further statistic and define
+$\GL^{R}(m)=\Var_P\big(\E_P[\eta\mid M,R]\mid M=m\big)$. Then for every level $m$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item[(i)] $\GL^{R}(m)\le\GL(m)\le\mu(m)\,(1-\mu(m))$.
+\item[(ii)] $\GL(m)-\GL^{R}(m)=\E_P\big[\Var_P(\eta\mid M,R)\mid M=m\big]$, the
+grouping loss of the refined monitor statistic $(M,R)$ averaged over $R$ at
+level $m$.
+\item[(iii)] Theorem~\ref{thm:blind} holds with $\GL^{R}$ in place of $\GL$ for
+shifts whose tilt depends on the input only through $(M,R)$.
+\end{enumerate}
+\end{proposition}
+
+\noindent
+The upper bracket in~(i) needs only the reliability curve; it is attained when
+labels are a deterministic function of the input, and it is typically far
+above the truth. The lower bracket is the object we estimate: for a discrete
+$R$ it is the between-group variance of accuracy inside a level. By~(iii) it is
+not merely a bound: shifts along $R$ are legitimate covariate shifts, so
+$\sqrt{\rho\,\GL^{R}_Q}$ is an accuracy change that can actually occur unseen
+(for $\rho\le\GL^R_Q$, as in Theorem~\ref{thm:blind}).
+
+Part~(ii) concerns a design question. A team that can afford to log one more
+statistic, such as the entropy of the prediction, an embedding-based score or
+the output of a second model, wants to know which one helps most. Logging $R$
+turns the monitor statistic into $(M,R)$ and, for targets on which $R$ is
+distributed inside levels as on source, lowers the squared blind-spot
+coefficient by exactly $\GL^{R}$, a source quantity. This is a worst-case
+statement: it does not say that the shifts which occur in deployment move
+along the statistic with the largest $\GL^{R}$. Section~\ref{sec:monitor}
+tests this, with a mixed result.

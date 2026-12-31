@@ -1,0 +1,16 @@
+{
+  "model": "resnet50_v1",
+  "seed": 20270301,
+  "epochs": 2,
+  "batch": 256,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "steps": 2362,
+  "final_train_loss": 0.018639897680841386,
+  "acc_heldout_source": 0.9927294398092967,
+  "acc_hospital1": 0.8975475590190236,
+  "acc_hospital2": 0.8071813201025231,
+  "seconds_train": 107.0895459651947,
+  "seconds_total": 118.54962348937988,
+  "gpu": "NVIDIA A100-SXM4-40GB"
+}

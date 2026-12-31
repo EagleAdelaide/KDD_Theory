@@ -1,0 +1,332 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Protocol.} The analyses were specified in a protocol that fixes
+designs, thresholds and \PredTotal{} predictions; it was frozen, with a
+timestamp and a hash, before the corresponding outcomes were computed, and eleven
+dated amendments are recorded in it (Appendix~\ref{app:predictions}). Every
+prediction is reported as held or not held.
+
+\begin{sloppypar}\paragraph{Classifiers and data.} We use 18 public ImageNet-1K
+classifiers~\cite{deng2009imagenet}: six \emph{primary} ones (two ResNet-50
+checkpoints trained with different recipes, ConvNeXt-T, ViT-B/16, Swin-T,
+EfficientNet-B0) and twelve others covering convolutional, attention-based and
+MLP designs (Appendix~\ref{app:tables}). The source is the 50{,}000-image
+validation set, split five ways into fitting (20{,}000), rate (20{,}000) and
+evaluation (10{,}000) sets; numbers are means over the five splits. Natural
+targets are the 75 ImageNet-C domains~\cite{hendrycks2019benchmarking} (15
+corruptions at five severities, 5{,}000 images each),
+ImageNetV2~\cite{recht2019imagenet} and
+ImageNet-Sketch~\cite{wang2019learning}. The tabular task is income prediction
+from the 2018 American Community Survey as defined
+by~\cite{ding2021retiring}, with California as source and 50 other
+populations as targets.
+
+\paragraph{Confidence-based estimators.} AC is the mean target
+confidence~\cite{hendrycks2017baseline}; DoC adds the change in mean confidence
+to the source accuracy~\cite{guillory2021predicting}; ATC is the share of
+target confidences above a threshold chosen so that this share equals the
+accuracy on source~\cite{garg2022leveraging}; \TR{} averages the source
+reliability curve, on 100 equal-mass bins, over the target confidence
+histogram.\end{sloppypar}
+
+\subsection{Does the estimate match the theoretical quantity?}
+\label{sec:known}
+
+The quantity in Theorem~\ref{thm:blind} involves the unobserved $\eta$. To
+check the estimator against a known answer on real inputs, we replace the
+labels: for each image a label is drawn from the temperature-scaled output of a
+\emph{teacher} network. The correctness probability of a \emph{student}
+classifier is then known for every image; it is the teacher's probability of
+the class that the student predicts. We use the six primary classifiers as
+students, two teachers, and 20 label draws each, which gives 240 cases
+(Table~\ref{tab:known}).
+
+\emph{The estimator recovers its target.} The ratio of the estimated to the
+true $\sqrt{\GL^{R}}$ has median \KRatio{} (quartiles \KRatioLo{} and
+\KRatioHi); without the noise correction it is \KPlug{}
+(Appendix~\ref{app:tables}).
+
+\emph{The lower bracket is loose.} The true $\sqrt{\GL}$ in these worlds is
+\KTrueLo--\KTrueHi{} points per unit of $\sqrt\rho$, and the largest unseen
+accuracy drop at $\rho=0.1$, computed from the known $\eta$, is
+\KOracleLo--\KOracleHi{} points. The statistic $R$ learned from the student's
+own features captures between \KCapLo\% and \KCapHi\% of $\GL$, and less than
+10\% for \KCapBelowTen{} of the 12 student--teacher pairs. We had predicted
+10--60\%; this prediction failed. A second one failed with it: across the 12
+pairs, estimated $\GL^R$ does not rank the classifiers by their true $\GL$
+(rank correlation $\KRank$; predicted at least 0.6). The population quantity
+$\GL^R$ is a lower bracket of $\GL$; its estimate can err in either direction
+and should not be used to compare the blind spots of different classifiers.
+
+
+\subsection{Stress test on held-out labels}
+\label{sec:stress}
+
+\begin{table}[t]
+\caption{Source-side results for the classifiers as released. $\sqrt{\GL^R}$:
+noise-corrected estimate of the lower bracket along the learned statistic, in accuracy points
+per unit of $\sqrt\rho$. Witness bound: finite-sample lower bound on the blind
+spot of the 100-bin monitor at $\rho=0.1$ (points; score: agreement with a
+fixed second model; plain and variance-adaptive; smaller of two halves; the
+bound was developed on these data, see Table~\ref{tab:witness}).
+Stress test: realised change in held-out accuracy under the frozen worst
+reweighting along the learned statistic, with a 95\% bootstrap interval at
+$\rho=0.1$.}
+\label{tab:source}
+\centering\small
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Witness bound} & \multicolumn{2}{c}{Stress test}\\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Classifier & Acc. & $\sqrt{\GL^R}$ & plain & adapt. & $\rho=0.1$ & $\rho=1$\\
+\midrule
+\tabinput{generated/table_source.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each classifier the worst reweighting of the cell table is computed from
+the fitting and rate sets and applied to the evaluation set
+(Table~\ref{tab:source}). All three predictions for this study held. The
+realised accuracy change is negative for all 18 classifiers, and its bootstrap
+interval excludes zero for \StressCIexcl{} of them at $\rho=0.1$ (median
+$-$\StressMedTenth{} points; up to $-$\StressMaxOne{} at $\rho=1$). The
+realised change is \StressRatioMed{} of $\sqrt{0.1\,\widehat{\GL}{}^R}$ in the
+median, so the estimate predicts what happens on held-out labels.
+
+\emph{What the confidence monitor sees.} These weights keep the 20 coarse bin
+masses exactly and, because the groups were balanced on other data, the fine
+bin masses up to sampling error: over all classifiers, splits and budgets up to
+one, the Kolmogorov--Smirnov distance between the reweighted and the original
+confidences is at most \KSmax, and AC (with it DoC), ATC and \TR{} change by at
+most \EstMoveMax{} points (Figure~\ref{fig:blindspot}). To remove the
+qualification we ran the exact variant, specified before
+it was computed. The largest change of a fine-bin mass is then
+$\ExactFineDev$, so the 100-bin histogram of the held-out sample and \TR{} do
+not move at all. The accuracy changes are the same: negative for all 18
+classifiers with intervals excluding zero for \ExactCIexcl, a median of
+$-$\ExactMedTenth{} points at $\rho=0.1$ (\ExactRatio{} of the original median)
+and up to $-$\ExactMaxOne{} at $\rho=1$ (Table~\ref{tab:exact}).
+
+\emph{What is guaranteed.} The stress test is evidence from one held-out
+sample; the witness bound of Proposition~\ref{prop:witness} is a guarantee
+(Tables~\ref{tab:source} and~\ref{tab:witness}; 100-bin histogram, agreement
+with a second model as score). A labelled population is split in two halves;
+each serves once for fitting and once as labelled half, and the smaller bound
+is reported. On the ImageNet validation set, where the procedure was
+developed, the bound at $\rho=0.1$ with a fixed second model is positive for
+all 18 classifiers and at least one point for \WValFixedOne{} (median
+\WValFixedMed; variance-adaptive \WValFixedAdMed). The cell-wise
+Clopper--Pearson bound on the same cells and at the same level reaches one
+point for none. We then fixed the procedure and six predictions and applied it to three populations that had played no part in
+its development; all six held. With the fixed second model the plain bound
+is at least one point for \WSkOne{} of 6 classifiers on ImageNet-Sketch and
+for \WVtwoOne{} of 6 on ImageNetV2, positive for both income models, and
+zero in all 14 pairs when the score is replaced by random bits. On the
+\WIncPairs{} classifier--domain pairs of ImageNet-C, with 5{,}000 labelled
+images each, it is at least one point for \WIncOne.
+
+\emph{Label budget.} Counting the labels of both halves and splitting them
+equally, the plain (adaptive) bound reaches one point on the validation set
+for \WBudD{} (\WBudAdD) of 18 classifiers with 5{,}000 labels, for \WBudE{}
+(\WBudAdE) with 10{,}000 and for none with 1{,}000. A finer monitor needs
+more labels, the term $B/n$ of Proposition~\ref{prop:size}: with 2{,}500
+labelled rows and labelled fitting, \WGridTwentyC{} classifiers reach one
+point with 20 bins and \WGridFiveHundredC{} with 500
+(Appendix~\ref{app:witness}).
+
+\emph{Choice of offset.} Fitting needs no labels when the bin accuracy $\mu$
+in the offsets is replaced by a guess $r$: the bound keeps its level and, at
+the population level, loses $\E(r-\mu)^2/4$ of its signal
+(Appendix~\ref{app:witness}). With the bin confidence as guess, and three
+predictions fixed in advance that all held, the bound reaches one point on
+ImageNet-C for \WNolIncFirstOne{} of \WIncPairs{} pairs in one split
+direction (2{,}500 labels per domain) and for \WNolIncOne{} in the smaller
+of both directions (all 5{,}000). Post hoc, the agreement rate as guess (a
+zero offset) raises \WNolIncFirstOne{} to \WOffIncZero, above labelled
+fitting with twice the labels (\WOffIncLab), and lowers the bound on the
+income task. The larger of the two bounds, each at half the level, needs no
+choice. Fixed with four predictions that all held and applied to tumour
+detection and 50 further income populations, it stayed positive in
+\WOffCombPos{} of the \WOffCombBase{} pairs with a positive single bound and
+reached one point in \WOffCombOne{} of 118 pairs, all at the two unseen
+hospitals (Table~\ref{tab:witnessoffset}). Patches of one slide are
+dependent; for such a fixed pool the guarantee holds with everything fitted
+on the unlabelled outputs of all rows and labels drawn at random
+(Proposition~\ref{prop:pool}; post hoc, again \WPoolHospOne{} of 118).
+
+\begin{table}[t]
+\caption{Witness bound at $\rho=0.1$ (points) for the 100-bin confidence
+monitor. Labels: labelled images of the population, half of them used for fitting.
+``$\ge1$'': classifier--population pairs with a bound of at least one
+point; median over pairs. CP: cell-wise Clopper--Pearson bound on the same
+cells and level (median). $^\dagger$The procedure was developed on these data;
+the rows below were analysed after it was fixed.}
+\label{tab:witness}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Plain} & \multicolumn{2}{c}{Adaptive} & CP\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Labelled population & Pairs & Labels & $\ge1$ & med. & $\ge1$ & med. & med.\\
+\midrule
+\tabinput{generated/table_witness.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Natural shifts}
+\label{sec:natural}
+
+\begin{table*}[t]
+\caption{Natural shifts. $D$: accuracy change from source to target; $V$:
+visible part; $I$: within-score part ($D=V+I$), all in points, averaged over
+pairs. ``$I<0$'': share of pairs whose 95\% bootstrap interval for $I$ lies
+below zero. Errors are mean absolute errors of the accuracy estimate in points.
+$\rho_{\min}$: median lower bound on the within-score budget of a covariate
+shift that would explain $I$. Image rows: six primary classifiers; income rows:
+50 targets (49 states and Puerto Rico); tumour rows: six classifiers per
+hospital, intervals from resampled slides.}
+\label{tab:natural}
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Accuracy change} & & \multicolumn{4}{c}{Mean absolute error} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){7-10}
+Target & Pairs & $D$ & $V$ & $I$ & $I<0$ (\%) & AC & DoC & ATC & \TR & $\rho_{\min}$\\
+\midrule
+\tabinput{generated/table_natural.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_natural.pdf}
+  \caption{Accuracy change under natural shift, split into the part that the
+  shift of the confidence distribution explains and the within-score part.
+  C1--C5: ImageNet-C by severity; V2: ImageNetV2; Sk: ImageNet-Sketch; LR and GB: logistic
+  regression and gradient boosting on the income task.}
+  \Description{Stacked bars below zero for nine target families. The
+  within-score segment grows with corruption severity and is about half of the
+  bar for ImageNetV2 and the income task.}
+  \label{fig:natural}
+\end{figure}
+
+On a labelled target $D=V+I$ is computed directly: $V$ from the source
+reliability curve and the target confidences, $I$ as the remainder.
+Table~\ref{tab:natural} and Figure~\ref{fig:natural} summarise
+\NPairs{} pairs of a primary classifier and an image target, and 100 pairs of a
+tabular model and a target.
+
+\emph{The within-score part is large.} Its median absolute size over the
+\NPairs{} image pairs is \NMedI{} points (predicted: at least 2). The pairs
+are not independent, so Table~\ref{tab:natural} lists the target families separately,
+and resampling classifiers and corruption types jointly gives a 95\% interval
+of \ClMedLo--\ClMedHi{} points for the ImageNet-C median. On
+ImageNetV2, a re-collection of the validation set, it is between \NVtwoLo{} and
+\NVtwoHi{} points for all six classifiers: of the \NVtwoTotal-point drop, the
+change in the confidence distribution explains a little over half, and
+\NVtwoShare\% occurs at unchanged confidence. It grows with corruption
+severity and does not depend on the number of bins. A covariate shift that
+explains it needs a within-score budget of at least $\rho_{\min}$, whose
+median is \NRhoMed.
+
+\emph{Its sign is not fixed.} We predicted that the within-score part would be
+significantly positive in at most 5\% of the pairs. It is significantly negative
+in \NNeg\% and significantly positive in \NPos\%; the prediction failed.
+Theorem~\ref{thm:blind} permits both directions.
+
+\emph{Why ATC is often better, and when it is worse.} The error of ATC does
+not track the size of the within-score part (rank correlation $\NAtcRank$;
+predicted at least 0.7), and ATC has a lower mean absolute error than \TR{}
+(\NMaeATC{} against \NMaeTR{} points): it lies below \TR{} in
+\NAtcBelow\% of the pairs, a pessimistic offset. Where the within-score part
+is negative the offset helps (mean error \NAtcWhenNeg{} against
+\NTrWhenNeg{} points); where it is positive ATC is off by \NAtcWhenPos{}
+points against \NTrWhenPos. Its advantage is a prior about the sign of the
+blind-spot term, which the confidences cannot confirm.
+
+\emph{An independent dataset.} To leave ImageNet we fine-tuned six
+classifiers for tumour detection on
+Camelyon17-WILDS~\cite{koh2021wilds,bandi2019detection}, whose targets are two
+hospitals unseen in training (eleven predictions,
+nine held; Appendix~\ref{app:tables}). On held-out patches of the training
+hospitals the classifiers are \CamAccSrcLo--\CamAccSrcHi\% accurate. Accuracy drops by \CamDMeanOne{} points at
+hospital~1 and \CamDMeanTwo{} at hospital~2, of which \CamShareOne\% and
+\CamShareTwo\% occur at unchanged confidence (\CamShare\% over both).
+
+\emph{Dependence between patches.} Each hospital contributes only \CamSlides{}
+slides, and the patches of a slide are not independent. We therefore resample
+whole slides, in the source set as well. The 95\% interval of the
+within-score part then lies below zero for \CamSlideNeg{} of the \CamPairs{}
+pairs (predicted: 8; 12 with patches resampled), and the part stays negative
+whichever slide is removed for all \CamLooNeg. The share of \CamShare\% has
+an interval of \CamShareLo--\CamShareHi\%.
+
+\emph{Resolution of the monitor.} The result is not produced by coarse bins:
+the mean within-score part is \CamBinsTwenty{} points with 20 bins,
+\CamBinsHundred{} with 100 and \CamBinsThousand{} with 1{,}000.
+
+\emph{The source-side tools say little here.} The learned statistic has
+almost no grouping loss ($\sqrt{\GL^R}\le\CamGLHi$ points), and the exact
+stress test along it lowers accuracy for \CamStressNeg{} of 6 classifiers only
+(predicted: all). A second model's probability removes \CamPartner\% of the
+20-bin within-score part (predicted at least 15\%; the learned statistic
+$\CamLearned$\%). Refining the histogram does more: at matched resolution
+(100 bins) the second model lowers the error by \CamMxPartnerRedOne\% and
+the learned statistic by $\CamMxLearnedRed$\% (both predicted below 10\%).
+In every variant, pre-specified or not,
+at least \CamMxLeft\% of the within-score part remains
+(Appendix~\ref{app:tables}). This is the case announced in
+Section~\ref{sec:estimation}: the source estimate is close to zero where the
+blind spot is largest.
+
+\emph{Tabular task.} For income prediction the within-score part is at least
+one point in \TLrShare\% of the targets for logistic regression and
+\TGbShare\% for gradient boosting (predicted: at least half). Part of this
+shift changes the label given the features~\cite{liu2023need}, outside
+Assumption~\ref{ass:cov}; accordingly the learned statistic does not reduce
+the error of \TR{} ($\TLrRed$\% and $\TGbRed$\%; predicted at least 20\%).
+
+\subsection{What does an additional statistic buy?}
+\label{sec:monitor}
+
+
+By Proposition~\ref{prop:bracket}(ii), logging a statistic shrinks the
+squared blind-spot coefficient by its source-side $\GL^R$. Whether a
+statistic with larger $\GL^R$ also removes more of the within-score part on
+real targets is an empirical question. The candidates: predictive entropy, top-two margin, the learned statistic of
+Section~\ref{sec:estimation}, the probability that a fixed second classifier
+assigns to the predicted class, and the learned statistic refitted with that
+probability. On a
+target we transfer the source cell accuracies to the target cell shares and
+measure how much of the within-score part disappears
+(Table~\ref{tab:monitors} in Appendix~\ref{app:tables}).
+
+\emph{A second model helps; the classifier's own output does not.} On
+ImageNetV2 and ImageNet-Sketch the second model's probability removes a median
+of \MPartnerMed\% (\MPartnerLo--\MPartnerHi\%) and the learned statistic
+\MLearnedMed\%. In the replication on the 75 ImageNet-C domains all four
+predictions held: pooled
+over \IncPairs{} classifier--domain pairs the second model lowers the mean
+absolute within-score part from \IncBaselinePts{} points by \IncPartnerPts{}
+points, that is by \IncPartner\% (predicted at least 15\%; 95\% interval
+\ClRedLo--\ClRedHi\% when classifiers and corruption types are resampled). The statistic learned from the classifier's own features
+does not lower it (reduction $\IncLearned$\%). The gains
+are smaller than first predicted (at least 30\% in 9 of 12 pairs on the two
+natural targets; observed \MCount).
+
+\emph{Source grouping loss does not select the statistic.} Over the 30 pairs
+of a statistic and a classifier, source $\GL^R$ and what the statistic removes
+have rank correlations of \MRank, \MRankSketch{} and \IncRank{} on the three
+target families (each predicted at least 0.5), but the binary rule ``uses a
+second model'' alone reaches \ConfBinVtwo, \ConfBinSk{} and \ConfBinInc. Among
+five second models of equal cost all three predictions
+failed: selecting by $\GL^R$ has a mean regret of \PRegGL{} points against
+\PRegRand{} for a random candidate
+(Appendix~\ref{app:tables}). Source grouping loss tells what kind of statistic
+can help; it did not tell which second model helps most.

@@ -1,0 +1,431 @@
+# Protocol for the analyses added in the KDD version
+
+Status: written before any of the outcomes below was computed. The freeze time
+and the hash of this file are in `ext/PROTOCOL_FREEZE.txt` and in the git
+history. Everything here runs on CPU from cached model outputs; no model is
+trained on images and no GPU is used.
+
+## What was already known when this was written
+
+These analyses come after an earlier submission of the paper and its reviews,
+so they are not blind to all outcomes. Known beforehand:
+
+* the earlier coarse-bin estimates for the same eighteen checkpoints
+  (grouping variance, the earlier lower bound: positive in both arms for 13 of
+  18 raw and 3 of 18 temperature-scaled checkpoints);
+* the earlier score-matched comparisons (target reweighted to the source
+  80-bin histogram): accuracy 4.4 to 5.7 points lower than source on
+  ImageNetV2 for the six primary models;
+* the earlier negative control with correctness probability equal to the
+  score, where the coarse-bin plug-in was positive;
+* the earlier natural-shift decomposition by the old partition.
+
+Not known beforehand: every quantity computed with score-balanced groups,
+every accuracy-level (pooled-budget) quantity, the teacher-label study, the
+errors of the label-free estimators on the raw targets, and all of Study T.
+
+## Common pipeline
+
+Source data: the 50,000 ImageNet-1K validation images; cached logits,
+penultimate features and scalars of 6 primary and 12 additional public
+checkpoints. Two states per checkpoint: as released (`raw`) and after
+temperature scaling (`ts`, temperature fitted on the fitting set by negative
+log-likelihood).
+
+Roles: five outer folds (seed 20270214) with disjoint fitting (20,000), rate
+(20,000) and evaluation (10,000) sets, the same index sets as the earlier
+pipeline. For the confidence bound: two halves of 25,000 (seed 20270311),
+partition fitted on one, counts taken on the other, both arms reported.
+
+Fitted on the fitting set only: J = 20 equal-mass confidence bins; m = 5
+equal-mass fine bins inside each (100 in total); the readout (logistic
+regression, C = 1, on standardised confidence, top-two margin, entropy and 50
+principal components of the penultimate features, target = correctness);
+K = 8 quantile groups of the readout score inside every fine bin
+("score-balanced groups"). m = 1 reproduces the grouping of the earlier
+version and is reported for comparison. Sensitivities: m in {1, 2, 5, 10},
+K in {2, 4, 8}, J in {10, 20, 40}.
+
+Estimates: cell rates from the rate set, group shares and bin masses from the
+unlabelled evaluation set. No cell is dropped. Reported quantities:
+
+* `GL_R`: grouping variance of the cell table averaged over bins, with the
+  binomial-noise correction; primary estimate of the blind-spot coefficient is
+  sqrt(GL_R) (clipped at zero).
+* pooled plug-in curve: largest accuracy movement over group reweightings that
+  keep every bin mass, overall chi-square budget rho in
+  {0.01, 0.03, 0.1, 0.3, 1, 3}, both directions.
+* realised movement: the optimal downward weights are frozen, then applied to
+  the evaluation labels.
+* certificate: `accuracy_lcb` in `code/blindspot.py` (simultaneous
+  Clopper-Pearson bounds, Bonferroni over 3JK + 2J statements, level 95%).
+
+Label-free accuracy estimators, all functions of confidence only: average
+confidence (AC), difference of confidences (DoC), average thresholded
+confidence with the maximum-confidence score (ATC), and TRANSFER, the source
+reliability curve on J' equal-mass source bins averaged over the target
+confidence histogram.
+
+## Study K: known-answer check on real inputs (teacher labels)
+
+World: labels are drawn from the temperature-scaled softmax of a teacher
+checkpoint (temperature fitted once on the real labels of all 50,000 images),
+so the correctness probability of a student on every image is known exactly:
+eta(x) = teacher probability of the class the student predicts. Teachers,
+chosen by a rule on the published top-1 accuracy of the twelve additional
+checkpoints: the highest (`maxvit_tiny`) and the sixth of twelve
+(`deit_small_p16`). Students: the six primary checkpoints, raw. 20 label draws
+(seeds 0 to 19) per student and teacher; fold 0 for estimates, arm 0 for the
+certificate.
+
+Known answers (from eta on all 50,000 images): within-score variance on 1,000
+equal-mass score bins (`GL_exact`), on 100 bins (`GL_100`) and on 20 bins
+(`GL_20`); for each fitted partition its true cell table (mean of eta over the
+rate and evaluation images of the cell), giving the true `GL_R` and the true
+pooled curve.
+
+Predictions:
+
+* K1. The certificate at rho = 1 (downward) is at or below the true pooled
+  restricted curve in at least 95% of the 240 cases.
+* K2. The noise-corrected sqrt(GL_R) is within 10% of the truth in the median
+  case (ratio between 0.9 and 1.1); the uncorrected plug-in is above the truth
+  in the median case.
+* K3. Cross-score share: 1 - GL_exact / GL_100 is at most 5% for all twelve
+  student and teacher pairs.
+* K3b. True GL_R with score-balanced groups (m = 5) is at least 70% of true
+  GL_R with coarse-bin groups (m = 1), median over the 240 cases.
+* K4. The readout captures a minority of the heterogeneity: true GL_R / GL_100
+  lies between 0.1 and 0.6 for all twelve pairs.
+* K5. Across the twelve pairs, estimated GL_R (mean over draws) and GL_exact
+  have Spearman correlation at least 0.6 (also reported within each teacher).
+
+## Study S: source-side estimates on real labels
+
+S1, control with no within-score heterogeneity. S uniform on [0.05, 0.95],
+eta = S, readout score = S (the most unfavourable readout), 20,000 fitting,
+20,000 rate and 10,000 evaluation points, 25,000 + 25,000 for the certificate,
+200 repetitions. Prediction: mean noise-corrected GL_R with m = 5 is below
+one tenth of its m = 1 value (population ratio 1/25), and the certificate at
+rho = 1 equals zero in at least 99% of repetitions for both m.
+
+S2, the eighteen checkpoints, raw and ts. Predictions:
+
+* S2a. Noise-corrected GL_R with m = 5 is at least half of its m = 1 value for
+  at least 15 of the 18 raw checkpoints.
+* S2b. The downward certificate at rho = 1 is positive in both arms for at
+  least 9 of the 18 raw checkpoints, and for fewer ts than raw checkpoints.
+
+S3, held-out stress test, raw checkpoints, five folds. Predictions:
+
+* S3a. Realised accuracy change is negative for all 18 checkpoints at
+  rho = 0.1 and at rho = 1 (mean over folds), and at least half of
+  sqrt(rho * GL_R) in size for at least 15 of 18 at rho = 0.1.
+* S3b. The Kolmogorov-Smirnov distance between the reweighted and the
+  unweighted evaluation confidences is at most 0.01 for all 18 at rho <= 1.
+* S3c. Under the same weights, the change predicted by each of AC, DoC, ATC
+  and TRANSFER (J' = 100) is at most 20% of the realised change in absolute
+  value for at least 15 of 18 checkpoints at rho = 0.1.
+
+## Study N: natural targets
+
+Six primary raw checkpoints; 77 targets with cached confidences and
+correctness (75 ImageNet-C domains of 5,000 images, ImageNetV2, ImageNet-
+Sketch). ImageNet-R and ImageNet-A are reported separately as exploratory
+because the cached predictions are 1000-way on 200-class subsets.
+
+Source reliability curve from all 50,000 source images on J' = 100 equal-mass
+bins (sensitivity 20, 50, 200). For every (checkpoint, target): total change
+D = target accuracy - source accuracy; visible part V = TRANSFER - source
+accuracy; within-score part I = target accuracy - TRANSFER; errors of AC, DoC
+and ATC. Intervals: 1,000 bootstrap resamples of the target images (source
+curve held fixed).
+
+Implied budget: rho_min = I^2 / E_target[mu(1 - mu)], a lower bound on the
+average within-bin chi-square divergence of any covariate shift that explains
+I; it has this meaning only if the labelling of an input did not change.
+
+Predictions:
+
+* N1. I is negative with a 95% interval excluding zero in at least 70% of the
+  462 pairs, and positive with an interval excluding zero in at most 5%.
+* N2. The median of |I| over the 462 pairs is at least 2 points; |I| is at
+  least 3 points for all six checkpoints on ImageNetV2.
+* N3. Across the 462 pairs the absolute error of ATC and |I| have Spearman
+  correlation at least 0.7, and the median absolute errors of AC and DoC are
+  at least the median |I|.
+* N4. The median rho_min lies between 0.001 and 0.3 (descriptive).
+* N5. Readout-corrected estimate (cell rates from the source rate set applied
+  to target cell shares; needs target features, available for ImageNetV2 and
+  ImageNet-Sketch only; five folds): it removes at most 25% of |I| for all
+  twelve (checkpoint, target) pairs. This predicts a weak correction.
+
+## Study T: a tabular task with geographic shift
+
+Data: American Community Survey public-use microdata, 2018 one-year person
+files, income task as defined by Ding et al. (2021): adults with positive
+income and working hours; ten features; label = income above 50,000 USD.
+Source: California. Targets: the other 49 states and Puerto Rico.
+
+Models, trained on 50% of the California rows: logistic regression on
+one-hot and standardised features; histogram gradient boosting
+(max_iter = 200, default depth). The remaining California rows are split into
+fitting (15%), rate (20%) and evaluation (15%) sets (seed 20270214).
+Confidence = max(p, 1 - p). J = 20, m = 5.
+
+Readouts: (a) learned, histogram gradient boosting predicting correctness from
+the features and the confidence, K = 8 score-balanced groups; (b) attributes,
+used directly as groups inside coarse bins: sex (2), age band (4), education
+(3), class of worker (3).
+
+Per target state: D, V, I and the errors of AC, DoC, ATC as in Study N; the
+observed within-bin chi-square of the group shares for each readout; the
+readout-corrected estimate.
+
+Predictions:
+
+* T1. |I| is at least 1 point for at least half of the 50 targets, for both
+  models.
+* T2. The learned-readout correction lowers the mean absolute error of
+  TRANSFER by at least 20% for both models.
+* T3. The observed composition part is within the source curve evaluated at
+  the observed budget for at least 95% of (target, bin) pairs (a consequence
+  of the decomposition; checked with estimated quantities).
+* T4. The median observed pooled budget along the learned readout lies between
+  0.001 and 0.3 (descriptive).
+
+It is known from the literature that part of the shift between states changes
+the label given the features; the within-score part is therefore not
+attributed to covariate shift alone in this study.
+
+## Reporting rules
+
+Every prediction is reported as held or not held, with its number. No
+prediction, model, target or repetition is dropped after the fact. Any change
+to this protocol after the freeze is recorded as a dated amendment below, with
+the reason and with what was already known.
+
+## Amendments
+
+Amendment 1, 2026-12-29T13:38:18Z. Added before the results of S3 (the held-out
+stress test) were looked at; the outcomes of S1, S2, Study N and Study T were
+known. For S3, a 95% interval is added to every realised accuracy change: 1,000
+bootstrap resamples of the evaluation images with the weights held fixed
+(script `code/run_S3ci.py`). Reason: the Clopper-Pearson certificate of S2
+turned out to stop growing beyond a small budget, because it moves mass
+between one pair of groups per bin only; the stress test with an interval is
+the stronger of the two checks and is reported next to it. No prediction is
+changed.
+
+Amendment 2, 2026-12-29T13:40:08Z. Study M (which statistic to monitor next), added
+after all results of Studies K, S, N and T were known. Motivation: K4 and N5
+showed that the readout built from the classifier's own features captures a
+small share of the heterogeneity and corrects little on natural targets. By
+the variance decomposition in the paper, the grouping variance of a statistic
+R inside score levels is exactly the amount by which logging R shrinks the
+squared blind-spot coefficient, so candidate statistics can be compared on
+source data. Nothing of Study M had been computed when this was written.
+
+Design. Six primary raw checkpoints, five folds, J = 20, m = 5, K = 8
+score-balanced groups, same roles as the common pipeline. Each checkpoint has
+a fixed partner, the next one in the list (resnet50_v1 -> resnet50_v2 ->
+convnext_tiny -> vit_b_16 -> swin_t -> efficientnet_b0 -> resnet50_v1).
+Candidate statistics, all label-free at deployment:
+`entropy` (negative predictive entropy), `margin` (top-two margin), `learned`
+(the readout of the common pipeline), `partner` (the partner's softmax
+probability of the class the checkpoint predicts), `both` (the readout
+refitted with the logit of `partner` added to its features).
+Outcomes: noise-corrected GL_R on the source; realised held-out accuracy change
+under the frozen optimal downward weights at rho = 0.1; on ImageNetV2 and
+ImageNet-Sketch, the share of |I| (J = 20) removed by the corrected estimate.
+Tabular counterpart: for each of the two models of Study T, the other model is
+the partner; statistic `partner` only.
+
+Predictions:
+
+* M1. GL_R of `partner` is at least five times GL_R of `learned`, in the
+  median over the six checkpoints.
+* M2. The `partner`-corrected estimate removes at least 30% of |I| for at
+  least 9 of the 12 (checkpoint, target) pairs.
+* M3. Over the 30 (statistic, checkpoint) pairs, source GL_R and the share of
+  |I| removed on ImageNetV2 have Spearman correlation at least 0.5.
+* M4. On the tabular task the `partner` correction lowers the mean absolute
+  error of TRANSFER by less than 10% for both models (expected because that
+  shift changes the labels given the features).
+
+
+Amendment 3, 2026-12-30T00:20:31Z. Extension of Study M to the 75 ImageNet-C targets, added
+after every result above was known (including M1 to M4 and the per-pair values
+of D, V and I on ImageNet-C from Study N) and after a first complete draft of
+the paper. Nothing of this extension had been computed when this was written:
+no features of the classifiers on ImageNet-C existed. Motivation: M3, the only
+test of whether the source-side ranking of statistics transfers to real
+targets, rests on two targets.
+
+Design. One GPU job extracts logits and penultimate features of the six primary
+classifiers on the same 5,000 images per ImageNet-C domain that Study N used
+(same image order; `code/extract_inc_features.py`). Integrity gate per
+(domain, classifier): the new confidences must agree with the cached ones of
+Study N to within 1e-3 for at least 99.9% of images and correctness must agree
+for at least 99.9%; a pair that fails is reported and excluded. The analysis is
+the code path of Study M unchanged (`code/run_M.py` with the target list
+replaced; five statistics, fixed partners, five folds, J = 20, m = 5, K = 8).
+
+Outcomes per (classifier, statistic, target), mean over folds: the absolute
+within-score part before and after the correction, |I_20| and |I_R|; the gain
+|I_20| - |I_R| in points. Because the ratio 1 - |I_R|/|I_20| is unstable when
+|I_20| is small, shares are computed as ratios of means over targets, and the
+tests that use single pairs are restricted to pairs with |I_20| >= 2 points in
+Study N (`ext/M2_included_pairs.csv`, written before the job was submitted:
+379 of 450 pairs).
+
+Predictions:
+
+* M5. Over the 30 (statistic, classifier) pairs, source GL_R and the mean gain
+  over the 75 targets have Spearman correlation at least 0.5.
+* M6. Pooled over the 450 (classifier, target) pairs, the partner statistic
+  lowers the mean of |I| by at least 15% (1 - mean|I_R| / mean|I_20|), and by
+  more than the learned statistic does for at least 5 of the 6 classifiers.
+* M7. Pooled over the 450 pairs, the learned statistic lowers the mean of |I|
+  by less than 10%.
+* M8. Among the included pairs, the partner correction reduces |I| in at least
+  70%.
+
+Budget: at most 3 GPU-hours.
+
+Amendment 4, 2026-12-30T02:19:09Z. Added after an external critical reading of the complete
+draft and of the package. Two of its points are taken up with new analyses; all
+results above were known, and nothing below had been computed.
+
+(a) Post hoc checks suggested by that reading, computed from the existing
+result files before this amendment and reported in the paper as not
+pre-specified: among the five candidate statistics of Study M, the two that use
+a second model also have the largest source GL_R, so the rule "does the
+statistic use a second model" ranks the candidates about as well as GL_R does
+(Spearman 0.76 / 0.81 / 0.65 against 0.82 / 0.75 / 0.58 on ImageNetV2,
+ImageNet-Sketch and ImageNet-C); among the three statistics of the classifier's
+own output the correlation is 0.46 / 0.19 / -0.06; choosing the statistic with
+the largest GL_R picks the best one for 3 / 3 / 1 of 6 classifiers, always
+choosing the second model's probability for 5 / 5 / 5. M3 and M5 therefore do
+not show that GL_R adds information beyond that rule.
+
+(b) Study P: choosing among second models. Candidates of one family and equal
+cost: for each of the six primary classifiers, the five other primary
+classifiers as second model; statistic = the second model's softmax probability
+of the class the classifier predicts. Source: noise-corrected GL_R (five folds,
+J = 20, m = 5, K = 8, as in Study M). Targets: ImageNetV2, ImageNet-Sketch and
+the 75 ImageNet-C domains; outcome per (classifier, candidate, target): gain
+|I_20| - |I_R| in points (fold means), averaged over the 75 domains for
+ImageNet-C. Known beforehand: 6 of the 30 (classifier, candidate) cells, namely
+the fixed partners of Study M. Selection rules compared: largest source GL_R;
+most accurate candidate on source; uniformly random candidate (expected value);
+oracle. Primary target family: ImageNet-C.
+
+Predictions:
+
+* P1. The Spearman correlation between source GL_R and the ImageNet-C gain
+  across the five candidates, averaged over the six classifiers, is at least 0.5.
+* P2. Selecting by GL_R gives a gain at least as large as the expected gain of
+  a random candidate for at least 5 of 6 classifiers, and its mean regret
+  against the oracle is at most half of the mean regret of random selection.
+* P3. The mean gain of selecting by GL_R is not below the mean gain of
+  selecting the most accurate candidate. (The author of this amendment has no
+  strong expectation here; the outcome is reported either way, together with
+  the same comparisons on ImageNetV2 and ImageNet-Sketch.)
+
+(c) Study S4: a stress test that keeps the 100-bin confidence histogram of the
+evaluation sample exactly. The reweighting of Study S3 keeps coarse-bin masses
+and keeps fine-bin masses only up to sampling error, because groups are fitted
+on other data. New version: weights per (fine bin, group), accuracies from the
+coarse cells of the rate set, shares of the groups inside every fine bin and
+fine-bin masses from the unlabelled evaluation sample, one equality constraint
+per fine bin, overall budget rho in {0.1, 1}; weights then applied to the
+evaluation labels. 18 classifiers as released, five folds. Reported: largest
+deviation of a fine-bin mass, total variation of the 100-bin and of a 1,000-bin
+histogram, Kolmogorov-Smirnov distance, realised accuracy change.
+
+Predictions:
+
+* S4a. The largest fine-bin mass deviation is below 1e-9 for every classifier
+  and fold (a check of the construction).
+* S4b. The realised change at rho = 0.1 is negative for all 18 classifiers, and
+  its median is at least 80% of the median of Study S3 in size.
+* S4c. A finite-sample bound computed on cells (fine bin, group), which would
+  certify a shift invisible to the 100-bin histogram, is positive in both arms
+  for at most 3 of the 18 classifiers with two groups per fine bin (groups 1-4
+  and 5-8 merged) and for none with eight groups: at this sample size the bound
+  certifies invisibility to the 20-bin histogram only.
+
+(d) Descriptive, no predictions: two-way cluster bootstrap (classifiers and
+corruption types resampled) for the median within-score part on ImageNet-C and
+for the pooled reduction by the second model; leave-one-classifier-out and
+leave-one-corruption-type-out ranges of the same quantities.
+
+Note to Amendment 4, 2026-12-30T02:41:42Z, written after the outcomes of Studies P and S4 were
+seen. The script of Study S4 was extended after its first run by two reported
+quantities that enter no prediction: a bootstrap interval of the realised
+change, and a reference value for the 1,000-bin total variation (the same
+weights permuted at random inside every fine bin). The realised changes of the
+second run are identical to those of the first. Outcomes: S4a held, S4b held,
+S4c not held (the bound with eight groups is positive for one classifier); P1,
+P2 and P3 not held.
+
+Amendment 5, 2026-12-30T03:22:35Z. An independent dataset outside ImageNet (Study C), added
+after the second revision of the draft was complete. Nothing of what follows
+had been computed; the download of the data had been started and no file of it
+had been opened. Known beforehand: published accuracies of standard training on
+this benchmark (roughly 93-98% on held-out patches of the training hospitals,
+lower and strongly seed-dependent on the two other hospitals), and all results
+above.
+
+Data: Camelyon17-WILDS v1.0, tumour against normal tissue in 96 x 96 patches of
+lymph-node slides from five hospitals, with the official splits: training
+(three hospitals), held-out patches of the same hospitals (33,560), and the two
+other hospitals as targets (34,904 and 85,054 patches). The shift is a change
+of hospital (staining and scanner); the labelling rule is the same.
+
+Classifiers: six, fine-tuned from the public ImageNet checkpoints of ResNet-50
+(two checkpoints), DenseNet-121, EfficientNet-B0, ConvNeXt-T and Swin-T, with
+one recipe fixed here: two output classes, 96 x 96 inputs, AdamW, learning rate
+1e-4, weight decay 0.01, batch size 256, two epochs with a cosine schedule,
+random flips and quarter turns, one seed, last checkpoint. No data of the two
+target hospitals is used for training or for any choice. A classifier whose
+accuracy on the held-out source patches is below 90%, or whose architecture
+does not run at this input size, is reported as a training failure and left
+out; the predictions then refer to the remaining classifiers, with the counts
+below scaled in proportion and rounded up.
+
+Source set of the analysis: the 33,560 held-out patches of the training
+hospitals, five random splits into fitting (40%), rate (40%) and evaluation
+(20%) sets. Confidence levels are binned on the logit difference, a monotone
+function of the confidence. J = 20, m = 5 and K = 4 (four groups instead of
+eight because the source set is smaller than for ImageNet; fixed here, no other
+value is tried). Learned statistic: logistic regression on the logit difference
+and 50 principal components of the penultimate features. Second model: each
+classifier is paired with the next one in the list above (the last with the
+first); statistic = the second model's probability of the class the classifier
+predicts. Entropy and top-two margin are functions of the confidence for two
+classes and are not candidates.
+
+Targets: the two other hospitals, 12 classifier-target pairs. Within-score part
+with 100 bins and its bootstrap interval as in Study N; corrections as in Study
+M (20 bins, cells from the rate set, mean of five splits). Stress test: the
+exact variant of Study S4 on the source evaluation sets.
+
+Predictions:
+
+* C1. The within-score part is at least 2 points in absolute size for at least
+  8 of the 12 pairs.
+* C2. Its 95% interval lies below zero for at least 8 of the 12 pairs.
+* C3. In the exact stress test at rho = 0.1 the largest fine-bin mass deviation
+  is below 1e-9 and the realised accuracy change (mean of five splits) is
+  negative for every classifier.
+* C4. Pooled over the pairs, the second model's probability lowers the mean
+  absolute within-score part by at least 15%.
+* C5. The learned statistic of the classifier's own features lowers it by less
+  than 10%.
+
+Reported without predictions: errors of AC, DoC, ATC and TRANSFER; implied
+budgets; the source estimates; and the selection among the five other
+classifiers as second model (the corresponding predictions of Study P failed,
+so none is made here).

@@ -1,0 +1,145 @@
+\section{Estimation from Source Data}
+\label{sec:estimation}
+
+The procedure needs labelled source data that were not used to train the
+classifier (a validation set) and, for each input, the confidence and a vector
+of features such as the penultimate-layer activations. It returns an estimate of
+the lower bracket $\GL^{R}$ for a learned statistic $R$, an explicit
+reweighting that can be tested on held-out labels, and a finite-sample lower
+bound on the blind spot.
+
+\subsection{Score-balanced groups}
+
+In practice the confidence is binned into $J$ bins, and inside each bin the
+inputs are split into $K$ groups by a statistic $R$ that predicts
+correctness. Such a statistic is correlated with the confidence, also inside
+a bin. The groups then have different confidence distributions, and two
+things go wrong. The between-group variance of accuracy
+contains the slope of the reliability curve across the bin, so it is positive
+even when $\GL=0$. And a reweighting of the groups moves confidence mass inside
+the bin, so it is not invisible to a monitor with a finer histogram.
+
+We remove both problems by construction. Each of the $J$ coarse bins is cut into
+$m$ fine bins of equal mass. Inside every fine bin the inputs are sorted by $R$
+and cut into $K$ groups of equal size. Group $k$ of a coarse bin is the union of
+the $k$-th groups of its fine bins. On the data that define them, every group
+then holds the same share of every fine bin, and a reweighting that assigns one
+weight to each (coarse bin, group) cell and keeps the coarse bin masses keeps
+the mass of each of the $Jm$ fine bins. On new data the shares are equal only
+up to sampling error; a reweighting with one weight per (fine bin, group) cell
+and one mass constraint per fine bin keeps the $Jm$-bin histogram of any sample
+exactly. We use $J=20$, $m=5$ and $K=8$, hence a 100-bin histogram; $m=1$ gives
+the naive grouping.
+
+\subsection{Estimator and stress test}
+
+\paragraph{Data roles.} The labelled source data are split into three disjoint
+sets. The \emph{fitting set} determines the bin edges, the statistic $R$ and the
+group boundaries. We take $R$ to be a logistic regression that predicts
+correctness from the confidence, the top-two margin, the predictive entropy and
+50 principal components of the penultimate features; any other choice is allowed
+because the brackets hold for every $R$. The \emph{rate set} provides, for each
+cell $(b,k)$, the number of inputs $n_{bk}$ and the accuracy $\hat p_{bk}$. The
+\emph{evaluation set} provides the group shares $\pi_{k\mid b}$ and bin masses
+$q_b$ and is used with its labels only in the stress test.
+
+\paragraph{Noise-corrected estimate.} The between-group variance of the
+estimated accuracies overstates $\GL^R$ because the $\hat p_{bk}$ carry sampling
+noise. We subtract an unbiased estimate of that noise:
+\begin{equation}
+\widehat{\GL}{}^{R}=\sum_b q_b\sum_k\pi_{k\mid b}\Big[(\hat p_{bk}-\bar p_b)^2
+ -(1-\pi_{k\mid b})\,\frac{\hat p_{bk}(1-\hat p_{bk})}{n_{bk}-1}\Big],
+ \label{eq:debiased}
+\end{equation}
+with $\bar p_b=\sum_k\pi_{k\mid b}\hat p_{bk}$. Given the cells and shares this
+is unbiased for the grouping loss of the cell table
+(Appendix~\ref{app:estimator}). We report $\sqrt{\max(\widehat{\GL}{}^R,0)}$,
+the estimated accuracy change per unit of $\sqrt\rho$.
+
+\paragraph{Stress test.} From the cell table we compute the reweighting of
+cells that lowers accuracy the most for a given budget $\rho$, keeping every bin
+mass (the truncated tilt of Section~\ref{sec:theory}; a one-dimensional search).
+The weights are then frozen and applied to the evaluation set, whose labels
+played no part in choosing them. The result is a concrete covariate shift of
+real held-out data, for which we report the realised accuracy change with a
+bootstrap interval, the Kolmogorov--Smirnov distance between the reweighted and
+the original confidences, and the change of each confidence-based accuracy
+estimate. Unlike the estimate~\eqref{eq:debiased}, the stress test cannot be
+inflated by noise: weights fitted to noise do not lower held-out accuracy. In
+the \emph{exact} variant the weights are chosen per (fine bin, group) cell,
+with the accuracies of the coarse cells, the group shares of the unlabelled
+evaluation sample and one constraint per fine bin, so that the 100-bin
+histogram of the reweighted sample is unchanged by construction.
+
+\subsection{A finite-sample bound from one auxiliary score}
+\label{sec:witness}
+
+The estimate~\eqref{eq:debiased} is a quadratic function of many cell
+accuracies, and a guarantee that covers every cell at once is weak: with
+simultaneous Clopper--Pearson intervals~\cite{clopper1934use} it is close to
+zero for a 100-bin monitor (Appendix~\ref{app:certificate}). A cruder
+population quantity that is a single average can be certified from far fewer
+labels. Let $M$ be the bin index of a histogram monitor and $H=H(X)\in[0,1]$
+any score that the monitor does not record; below, $H=1$ if a second model
+predicts the same class. Write $\theta_H=\E_P[\Cov_P(C,H\mid M)]$ and
+$V_H=\E_P[\Var_P(H\mid M)]\le\tfrac14$.
+
+\begin{proposition}[Witness bound]
+\label{prop:witness}
+Let Assumption~\ref{ass:cov} hold for the targets below.
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item[(i)] For every $\rho\ge0$ let $s=\min(1,\sqrt{\rho/V_H})$ ($s=1$ if
+$V_H=0$, when $\theta_H=0$). The two
+targets with tilts $w^\pm=1\pm s\,(H-\E_P[H\mid M])$ have $Q_M=P_M$,
+within-score budget at most $\rho$ and accuracies $\Acc_P\pm s\,\theta_H$.
+Hence every $M$-only estimate has an error of at least
+$s\,|\theta_H|\ge\min(1,2\sqrt\rho)\,|\theta_H|$ on one of them.
+\item[(ii)] Fix a function $d$ of the bin with values in $[-\tfrac12,\tfrac12]$
+and $\lambda\in(0,0.4]$ before $n$ independent labelled rows
+$Z_i=(M_i,C_i,H_i)$ with average law $P$ are seen. With $U=(C+H)/2$,
+$W=(C-H)/2$ and $f_a=(U-a(M))^2-(W-d(M))^2$, let
+\begin{equation}
+  \ell=\inf_{a}\ \sum_{i=1}^n\log\big(1+\lambda f_a(Z_i)\big),\qquad
+  L=\frac{e^{(\ell+\log\alpha)/n}-1}{\lambda},
+\end{equation}
+the infimum being over functions $a$ of the bin with values in $[0,1]$. Then
+$\theta_H\ge L$ with probability at least $1-\alpha$.
+\end{enumerate}
+\end{proposition}
+
+\noindent
+Part~(i) is the construction of Theorem~\ref{thm:blind} with the tilt taken
+along $H$ instead of $\eta$; its bound lies below $\sqrt{\rho\,\GL_Q}$ and
+trades sharpness for a quantity that is one average. Part~(ii) rests on
+$\Var(U\mid M)-\Var(W\mid M)=\Cov(C,H\mid M)$: at the unknown bin means
+$a=\E[U\mid M]$ the expectation of $f_a$ is at most $\theta_H$, the infimum
+removes the need to know them, and Markov's inequality for the product
+finishes the proof (Appendix~\ref{app:witness}). No count of bins or cells
+enters the level, and one $L$ serves every budget: with probability $1-\alpha$, simultaneously for all
+$\rho$, the blind spot of the histogram monitor is at least
+$\min(1,2\sqrt\rho)\,L_+$, and at least $\min(1,\sqrt{\rho/\overline V})\,L_+$
+when part of $\alpha$ is spent on an upper bound $\overline V$ for $V_H$
+(the \emph{variance-adaptive} bound; Corollary~\ref{cor:adaptive}). For
+i.i.d.\ rows and $B$ bins, $n$ of order
+$(\tau\log\frac1\alpha+\log\frac1\beta)/\varepsilon^2+B/\varepsilon$ suffices
+for $L\ge\theta_H-\Delta_d-\varepsilon$ with probability $1-\beta$
+(Proposition~\ref{prop:size}; $\tau$ is a variance term, $\Delta_d$ the cost
+of the fixed offsets): bins enter additively, not through the level. The offsets $d$, the bet $\lambda$ and
+the orientation of $H$ are set on a fitting half, with its labels or, in a
+variant, without (Appendix~\ref{app:witness}). The guarantee needs
+independent rows, or labels drawn at random from a fixed pool
+(Proposition~\ref{prop:pool}), and concerns targets with the source histogram.
+
+\paragraph{A one-directional diagnostic.} The grouping loss $\GL_Q$ governs
+the worst case and is not observed. Three quantities stand in for it. The
+part $\GL^R$ that one statistic $R$ explains is a lower bound at the
+population level; its estimate $\widehat{\GL}{}^R$ is a point estimate that
+can err in either direction; the witness bound is a one-sided confidence
+bound along one score $H$. All three are read in one direction only: a large
+value is evidence that accuracy can move unseen; a small value is \emph{not}
+evidence of safety, because $\GL-\GL^R$ is constrained only by the upper
+bracket $\mu(1-\mu)$. Section~\ref{sec:natural} contains such a case.
+
+Algorithm~\ref{alg:main} in Appendix~\ref{app:estimator} summarises the
+steps. The whole procedure runs on cached model outputs; for 50{,}000 validation
+images it takes minutes on a CPU.

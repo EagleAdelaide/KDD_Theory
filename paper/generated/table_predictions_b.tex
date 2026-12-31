@@ -1,0 +1,38 @@
+M1 & $\mathrm{GL}^{R}$ of the partner statistic is at least five times that of the learned statistic (median over six classifiers) & 3.2 times & no \\
+M2 & the partner-corrected estimate removes at least 30\% of the within-score part for at least 9 of 12 pairs & 5 of 12; median 27\% & no \\
+M3 & over 30 (statistic, classifier) pairs, source $\mathrm{GL}^{R}$ and the share removed on ImageNetV2 have Spearman correlation at least 0.5 & 0.82 & yes \\
+M4 & on the tabular task the partner correction lowers the error of TRANSFER by less than 10\% for both models & 9\% and 3\% & yes \\
+M5 & over the 30 (statistic, classifier) pairs, source $\mathrm{GL}^{R}$ and the mean gain $|I|-|I_R|$ over the 75 ImageNet-C targets have Spearman correlation at least 0.5 & 0.58 & yes \\
+M6 & pooled over the ImageNet-C pairs, the partner statistic lowers the mean of $|I|$ by at least 15\%, and by more than the learned statistic for at least 5 of 6 classifiers & 45\%; more than the learned statistic for 6 of 6 & yes \\
+M7 & pooled over the ImageNet-C pairs, the learned statistic lowers the mean of $|I|$ by less than 10\% & -2\% & yes \\
+M8 & among the ImageNet-C pairs with $|I|\ge2$ points, the partner correction reduces $|I|$ in at least 70\% & 89\% of 379 pairs & yes \\
+P1 & choosing among five second models: the Spearman correlation between source $\mathrm{GL}^{R}$ and the ImageNet-C gain, averaged over the six classifiers, is at least 0.5 & 0.32 & no \\
+P2 & selecting the second model by $\mathrm{GL}^{R}$ is at least as good as a random candidate for at least 5 of 6 classifiers, with at most half of its mean regret & 4 of 6; regret 0.84 against 0.94 points & no \\
+P3 & the mean gain of selecting by $\mathrm{GL}^{R}$ is not below that of selecting the most accurate candidate & 4.09 against 4.46 points & no \\
+C1 & independent dataset: the within-score part is at least 2 points in absolute size for at least 8 of the 12 classifier--hospital pairs & 12 of 12 & yes \\
+C2 & its 95\% interval lies below zero for at least 8 of the 12 pairs & 12 of 12 & yes \\
+C3 & exact stress test at $\rho=0.1$: fine-bin masses unchanged (deviation below $10^{-9}$) and the realised change negative for every classifier & negative for 4 of 6; largest deviation 4e-16 & no \\
+C4 & pooled over the pairs, the second model's probability lowers the mean absolute within-score part by at least 15\% & 6\% & no \\
+C5 & the learned statistic of the classifier's own features lowers it by less than 10\% & $-1$\% & yes \\
+C6 & slides resampled instead of patches, source curve re-estimated: the 95\% interval of the within-score part lies below zero for at least 8 of the 12 pairs & 11 of 12 & yes \\
+C7 & the within-score part stays negative whichever target slide is removed, for at least 10 of the 12 pairs & 12 of 12 & yes \\
+C8 & the slide-level interval of the within-score share of the mean accuracy drop has its lower end above 40\% & 53--77\% & yes \\
+C9 & with 100 bins on matched splits the second model's probability lowers the mean absolute error by less than 10\% & 5.5\% & yes \\
+C10 & the same for the learned statistic & $-1.0$\% & yes \\
+C11 & an isotonic reliability curve without bins has a mean absolute error within 0.5 points of the transfer with 100 bins & 7.82 against 7.93 points & yes \\
+W1 & witness bound on a population not used in its development (ImageNet-Sketch): at least 1 point at $\rho=0.1$ for at least 5 of 6 classifiers & 6 of 6 & yes \\
+W2 & ImageNetV2 (5,000 labelled images): positive for all 6 classifiers and at least 1 point for at least 4 & positive for 6, at least 1 point for 4 & yes \\
+W3 & income task: positive for both models & 0.65 and 0.14 points & yes \\
+W4 & over the 14 pairs it is at least as large as the cell-wise Clopper--Pearson bound for at least 12, and as the pooled Hoeffding bound for at least 12 & 14 and 14 of 14 & yes \\
+W5 & the variance-adaptive bound is larger than the plain bound for at least 10 of the 14 pairs & 14 of 14 & yes \\
+W6 & noise control: with independent random bits as auxiliary score the bound is zero for all 14 pairs & zero for 14 of 14 & yes \\
+W7 & planning formula for the size of the witness bound (three populations, 72 classifier--size cells): within 0.3 points of the observed $L$ in at least 65 cells and within 0.6 points in all & 69 of 72; largest 0.59 & yes \\
+W8 & the number of pairs that the formula puts at one point or more differs by at most one from the observed number in all 16 population--size combinations & largest difference 1 (in 1 of 16) & yes \\
+W9 & the sufficient number of rows of Proposition~\ref{prop:size} is never below the smallest size at which the bound reaches one point, and pairs whose sufficient number is within the labelled half reach one point on it & 10 of 10 pairs; 4 of 4 & yes \\
+W10 & witness bound with a fitting half that has no labels, 450 ImageNet-C pairs (2{,}500 labelled images per direction): positive for at least 300 pairs and at least 1 point for at least 140 & positive for 345, at least 1 point for 181 & yes \\
+W11 & its median over the 450 pairs is at least 0.70 points & 0.71 points & yes \\
+W12 & noise control: zero for all 450 pairs & zero for 450 of 450 & yes \\
+W13 & witness bound fitted without labels, tumour detection on two unseen hospitals (12 pairs): the bound with zero offset is larger than the bound with the confidence offset for at least 8 pairs & larger for 8, both zero for 4 & yes \\
+W14 & income models on 50 other populations (100 pairs): the bound with the confidence offset is the larger one in at least 80\% of the pairs in which the two differ, and they differ in at least 20 & 61 of 61 & yes \\
+W15 & the larger of the two bounds, each at half the level: positive for at least 85\% of the pairs in which either bound at the full level is positive, median ratio to the larger one at least 0.90 & 72 of 74, ratio 0.97 & yes \\
+W16 & noise control: zero for all 118 pairs & zero for 118 of 118 & yes \\

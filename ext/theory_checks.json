@@ -1,0 +1,32 @@
+{
+  "pooled_solver_vs_slsqp_max_abs": 1.824951456619317e-08,
+  "local_law_max_abs_inside": 2.731148640577885e-14,
+  "local_law_min_shortfall_outside": 1.7065525456681774e-05,
+  "covariate_shift_identity_max_abs": 3.122502256758253e-16,
+  "minimax_half_width_mean": 0.09458232244784436,
+  "pythagoras_local_max_abs": 4.5102810375396984e-17,
+  "balanced_pooling_max_excess": -0.0069590718296086256,
+  "lcb_coverage": 1.0,
+  "lcb_over_truth_median": 0.6370609345546887,
+  "interval_max_violation": -5.863976193509757e-09,
+  "interval_endpoint_max_abs": 1.1102230246251565e-16,
+  "curve_concavity_max_violation": 0.0,
+  "curve_sqrt_bound_max_violation": -2.7755575615628914e-17,
+  "midpoint_risk_reduction_max": 0.09602792574625857,
+  "example_attained_max_abs": 5.551115123125783e-17,
+  "example_shortfall_beyond": 0.20710678118654757,
+  "example_zero_grouping_loss": 0.0,
+  "checks": {
+    "attainment_range": true,
+    "interval": true,
+    "curve_shape": true,
+    "midpoint": true,
+    "pooled_solver": true,
+    "local_law_inside": true,
+    "local_law_outside": true,
+    "covariate_identity": true,
+    "pythagoras": true,
+    "balanced_pooling": true,
+    "lcb_coverage": true
+  }
+}

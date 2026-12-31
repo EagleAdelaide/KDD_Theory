@@ -1,0 +1,1394 @@
+\section{Proofs for Section~\ref{sec:theory}}
+\label{app:proofs}
+
+Throughout, $Z=\eta(X)-\mu(M)$, so that $\E_P[Z\mid M]=0$,
+$\E_P[Z^2\mid M=m]=\GL(m)$ and $|Z|\le1$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:decomp}]
+For bounded $g$ we have
+$\E_Q[g(M)]=\E_P[r\,g(M)]=\E_P[\bar r(M)g(M)]$, so $\bar r$ is the density of
+$Q_M$ with respect to $P_M$, and $\bar r(M)>0$ holds $Q$-almost surely. By
+Assumption~\ref{ass:cov},
+\begin{align*}
+\Acc_Q=\E_Q[\eta(X)]=\E_P[r\,\eta]
+ &=\E_P\big[\bar r(M)\,\E_P[w\,\eta\mid M]\big]\\
+ &=\E_{Q_M}\big[\E_P[w\,\eta\mid M]\big].
+\end{align*}
+Since $\E_P[w\mid M]=1$,
+$\E_P[w\,\eta\mid M]=\mu(M)+\E_P[w\,Z\mid M]=\mu(M)+\E_P[(w-1)Z\mid M]$,
+where the last step uses $\E_P[Z\mid M]=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:blind}]
+(i) By the Cauchy--Schwarz inequality under $P(\cdot\mid M=m)$,
+$|\Delta(m)|\le\sqrt{\chi^2(m)\,\GL(m)}$. Applying it again under $Q_M$,
+$|\E_{Q_M}\Delta(M)|\le\E_{Q_M}\sqrt{\chi^2(M)\GL(M)}\le
+\sqrt{\E_{Q_M}\chi^2(M)\;\E_{Q_M}\GL(M)}=\sqrt{\rho\,\GL_Q}$.
+
+(ii) Let $\bar r$ be the density of the given $Q_M$ with respect to $P_M$,
+$c=\sqrt{\rho/\GL_Q}\in[0,1]$, and $w^{\pm}=1\pm c\,Z$. Then $w^\pm\ge1-|Z|\ge0$
+and $\E_P[w^\pm\mid M]=1$, so $r^\pm=\bar r(M)\,w^\pm$ is a probability density
+with respect to $P_X$. Define $Q^\pm$ by $Q^\pm_X=r^\pm P_X$ and
+$Q^\pm(C=1\mid X)=\eta$. Then Assumption~\ref{ass:cov} holds, the distribution of
+$M$ under $Q^\pm$ is $Q_M$, the tilt is $w^\pm$, $\chi^2(m)=c^2\GL(m)$, the
+budget is $c^2\GL_Q=\rho$, and $\Delta(m)=\pm c\,\GL(m)$, so that
+$\Acc_{Q^\pm}=T(Q_M)\pm c\,\GL_Q=T(Q_M)\pm\sqrt{\rho\,\GL_Q}$ by
+Lemma~\ref{lem:decomp}. The same construction works for
+$\rho\le\GL_Q/\zeta_\mp^2$, where $\zeta_-=-\operatorname{ess\,inf}Z$ and
+$\zeta_+=\operatorname{ess\,sup}Z$, for the upward and downward direction
+respectively.
+
+(iii) An $M$-only estimator takes the same value $a$ on $Q^+$ and $Q^-$, and
+$\max(|a-\Acc_{Q^+}|,|a-\Acc_{Q^-}|)\ge\tfrac12|\Acc_{Q^+}-\Acc_{Q^-}|
+=\sqrt{\rho\,\GL_Q}$. The budget constraint ``at most $\rho$'' contains both
+targets. By (i), \TR{} has error at most $\sqrt{\rho\,\GL_Q}$ on every target
+with budget at most $\rho$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bracket}]
+Write $\eta_R=\E_P[\eta\mid M,R]$. The law of total variance at level $m$ gives
+$\GL(m)=\Var_P(\eta_R\mid M=m)+\E_P[\Var_P(\eta\mid M,R)\mid M=m]$, which is
+(ii) and the left inequality of (i). For the right inequality,
+$\mu(1-\mu)-\GL=\E_P[\eta(1-\eta)\mid M]\ge0$, with equality if and only if
+$\eta\in\{0,1\}$ almost surely. For (iii), if $w$ is a function of $(M,R)$ then
+$\Delta(m)=\E_P[(w-1)(\eta_R-\mu(M))\mid M=m]$ by conditioning on $(M,R)$, and
+the proof of Theorem~\ref{thm:blind} goes through with $\eta_R$ in place of
+$\eta$; the extremal tilts $1\pm c(\eta_R-\mu(M))$ are functions of $(M,R)$.
+\end{proof}
+
+\section{Budgets Beyond the Square-Root Range}
+\label{app:large}
+
+\begin{proof}[Proof of Theorem~\ref{thm:interval}]
+Let $\nu$ be the measure on inputs with $\nu(\mathrm dx)=\bar r(m(x))\,P_X(\mathrm dx)$,
+so that $\E_{Q_M}\E_P[g\mid M]=\int g\,\mathrm d\nu$, and write
+$\ell(w)=\int(w-1)Z\,\mathrm d\nu$.
+(i) By Lemma~\ref{lem:decomp} every target with statistic distribution $Q_M$ and
+budget at most $\rho$ has a tilt in $\mathcal W_\rho$ and accuracy
+$T(Q_M)+\ell(w)$; conversely every $w\in\mathcal W_\rho$ defines such a target, as
+in the proof of Theorem~\ref{thm:blind}(ii). The set $\mathcal W_\rho$ is convex
+and $\ell$ is linear, so the attainable accuracies form an interval. It is
+closed: $\mathcal W_\rho$ is a bounded, closed and convex subset of $L^2(\nu)$
+(the budget bounds $\|w-1\|_{L^2(\nu)}$, and the constraints $w\ge0$ and
+$\E_P[w\mid M]=1$ are closed and convex), hence weakly compact, and $\ell$ is a
+continuous linear functional because $|Z|\le1$; so both suprema are attained.
+(ii) The sets $\mathcal W_\rho$ grow with $\rho$, so $F^\pm$ are
+non-decreasing. The budget is a convex function of $w$; hence
+$\lambda w_1+(1-\lambda)w_2\in\mathcal W_{\lambda\rho_1+(1-\lambda)\rho_2}$ for
+$w_i\in\mathcal W_{\rho_i}$, and linearity of $\ell$ gives concavity. The
+bound is Theorem~\ref{thm:blind}(i). If $\GL_Q=0$ then $Z=0$ $\nu$-almost
+everywhere, so $\ell\equiv0$ and $F^\pm\equiv0$. If $\GL_Q>0$, equality in the two Cauchy--Schwarz steps
+forces $w-1=\pm c\,Z$ with one constant $c$ for all levels, and the budget gives
+$c=\sqrt{\rho/\GL_Q}$; this $w$ lies in $\mathcal W_\rho$ exactly when it is
+non-negative. (iii) An $M$-only estimator returns one number $a$ for all targets
+in (i), and $\sup_{t\in[L,U]}|a-t|=\max(a-L,U-a)$ is minimised only at the
+midpoint, with value $(U-L)/2$. For $a=T(Q_M)$ it equals $\max(F^+,F^-)$.
+\end{proof}
+
+\subsection{One level: closed form}
+
+Fix a level and work under $P(\cdot\mid M=m)$. Let $G=\E Z^2>0$,
+$z_-=\operatorname{ess\,inf}Z<0<z_+=\operatorname{ess\,sup}Z$,
+$p_+=\Pr(Z=z_+)$, and
+\[
+ \mathcal F^+(\rho)=\sup\big\{\E[wZ]:\ w\ge0,\ \E w=1,\ \E(w-1)^2\le\rho\big\},
+\]
+the largest upward movement of the reliability at this level under a budget
+$\rho$ for this level. For $\tau<z_+$ let $M_1(\tau)=\E(Z-\tau)_+$,
+$M_2(\tau)=\E(Z-\tau)_+^2$ and $\kappa(\tau)=M_2(\tau)/M_1(\tau)^2-1$.
+
+\begin{theorem}[Level curve]
+\label{thm:profile}
+$\mathcal F^+$ is concave and non-decreasing, and, with $1/0:=\infty$,
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item[(a)] for $0\le\rho\le G/z_-^2$: $\mathcal F^+(\rho)=\sqrt{\rho\,G}$,
+attained by $w=1+\sqrt{\rho/G}\,Z$;
+\item[(b)] for $G/z_-^2<\rho<1/p_+-1$:
+$\mathcal F^+(\rho)=\tau_\rho+M_2(\tau_\rho)/M_1(\tau_\rho)$, where $\tau_\rho$
+is the unique solution of $\kappa(\tau)=\rho$, attained by
+$w=(Z-\tau_\rho)_+/M_1(\tau_\rho)$;
+\item[(c)] for $\rho\ge1/p_+-1$: $\mathcal F^+(\rho)=z_+$.
+\end{enumerate}
+The downward curve is obtained by replacing $Z$ with $-Z$.
+\end{theorem}
+
+\noindent
+This is the chi-square case of the dual representation of divergence-ball
+worst cases~\cite{duchi2021learning,bental2013robust}; the truncated second
+moment form is a higher-moment coherent risk measure~\cite{krokhmal2007higher},
+and the end of regime~(a) is the condition under which a chi-square worst case
+equals mean plus a multiple of the standard deviation~\cite{duchi2019variance}.
+We state it for its regimes and give a direct proof for completeness.
+Figure~\ref{fig:regimes} shows an example.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_regimes.pdf}
+  \caption{(a)~The level curve for a three-point distribution of $\eta$ (values
+  0.2, 0.6, 1 with probabilities 0.25, 0.5, 0.25; $v=0.08$ is its variance): the
+  square-root regime ends at $\rho=0.5$ and saturation starts at $\rho=3$.
+  (b)~A four-point distribution with the same mean and variance has the same
+  curve up to $\rho=\RegAgree$ and differs beyond; at $\rho=3$ the gap is
+  \RegGap.}
+  \Description{Left: a concave curve following a square-root law, then bending
+  below it, then flat. Right: two concave curves that coincide for small
+  budgets and separate for larger ones.}
+  \label{fig:regimes}
+\end{figure}
+
+\begin{proof}
+Concavity and monotonicity: feasible sets are nested in $\rho$, and a convex
+combination of a feasible $w_1$ at $\rho_1$ and $w_2$ at $\rho_2$ is feasible at
+the combined budget by convexity of $t\mapsto t^2$.
+
+\emph{A bound for every threshold.} Let $\tau<z_+$ and let $w$ be feasible at
+budget $\kappa(\tau)$. Writing $Z=\tau+(Z-\tau)_+-(\tau-Z)_+$ and using
+$w\ge0$, $\E[wZ]\le\tau+\E[w(Z-\tau)_+]\le\tau+\|w\|_2\sqrt{M_2(\tau)}$, and
+$\|w\|_2^2=1+\E(w-1)^2\le1+\kappa(\tau)=M_2(\tau)/M_1(\tau)^2$. Hence
+$\E[wZ]\le\tau+M_2(\tau)/M_1(\tau)$. The weight $w^\ast=(Z-\tau)_+/M_1(\tau)$ is
+non-negative with mean one, has $\E(w^\ast-1)^2=\kappa(\tau)$, and attains
+equality in both steps.
+
+\emph{Monotonicity of $\kappa$.} $M_2$ is differentiable with $M_2'=-2M_1$, and
+$M_1$ is convex with one-sided derivatives $-\bar F$, where $\bar F$ is
+$\Pr(Z>\tau)$ or $\Pr(Z\ge\tau)$. Thus
+$\kappa'=2(M_2\bar F-M_1^2)/M_1^3\ge0$ by the Cauchy--Schwarz inequality on the
+event defining $\bar F$, with equality only if $Z$ is constant on that event.
+So $\kappa$ is continuous, strictly increasing on $(-\infty,\tau_{\max})$ with
+$\tau_{\max}=\sup\{\tau:\Pr(Z>\tau)>p_+\}$, and equal to $1/p_+-1$ on
+$[\tau_{\max},z_+)$. For $\tau\le z_-$, $M_1=-\tau$ and $M_2=G+\tau^2$, so
+$\kappa(\tau)=G/\tau^2$, which tends to $0$ as $\tau\to-\infty$ and equals
+$G/z_-^2$ at $\tau=z_-$.
+
+\emph{The regimes.} For $\rho\le G/z_-^2$ the solution of $\kappa(\tau)=\rho$ is
+$\tau_\rho=-\sqrt{G/\rho}\le z_-$, where the bound equals
+$\tau_\rho+(G+\tau_\rho^2)/(-\tau_\rho)=\sqrt{\rho\,G}$ and
+$w^\ast=1+\sqrt{\rho/G}\,Z$: this is~(a). For $G/z_-^2<\rho<1/p_+-1$ there is a
+unique $\tau_\rho\in(z_-,\tau_{\max})$ and the bound gives~(b). For
+$\rho\ge1/p_+-1$ the weight $\mathbf 1\{Z=z_+\}/p_+$ is feasible and attains
+the trivial upper bound $z_+$.
+\end{proof}
+
+\begin{proposition}[The curve determines the distribution]
+\label{prop:ident}
+For bounded $Z$ with mean zero and $G>0$, the map from the distribution of $Z$
+to the function $\mathcal F^+$ is injective. On $(0,1/p_+-1)$ the curve is
+differentiable with
+$\tfrac{\mathrm d}{\mathrm d\rho}\mathcal F^+(\rho)=\tfrac12M_1(\tau_\rho)$ and
+$\tau_\rho=\mathcal F^+(\rho)-2(\rho+1)\tfrac{\mathrm d}{\mathrm d\rho}\mathcal F^+(\rho)$.
+\end{proposition}
+\begin{proof}
+Let $g(\tau)=\tau+M_2/M_1$, so that $\mathcal F^+=g\circ\kappa^{-1}$ on
+$(0,1/p_+-1)$. With the one-sided derivatives above,
+$g'=-1+M_2\bar F/M_1^2$ and $\kappa'=2(M_2\bar F-M_1^2)/M_1^3$, hence
+$g'/\kappa'=M_1/2$ for either one-sided choice of $\bar F$; the left and right
+derivatives of $\mathcal F^+$ agree. Since $\rho+1=M_2/M_1^2$ at $\tau_\rho$,
+$\mathcal F^+-(\rho+1)M_1=\tau_\rho$, which is the second identity. As $\rho$
+runs over $(0,1/p_+-1)$, $\tau_\rho$ runs over $(-\infty,\tau_{\max})$, so the
+curve and its derivative trace the graph of $M_1$ there. $M_1$ is convex with
+right derivative $-\Pr(Z>\tau)$, which is therefore determined for
+$\tau<\tau_{\max}$; on $[\tau_{\max},z_+)$ it equals $p_+$, and
+$z_+=\lim_{\rho\to\infty}\mathcal F^+(\rho)$ and
+$p_+=1/(1+\inf\{\rho:\mathcal F^+(\rho)=z_+\})$ are read off the curve. That a
+distribution is determined by $M_1$ is classical~\cite{gushchin2018integrated}.
+\end{proof}
+\noindent
+The proposition concerns the exact curve. We prove no stability of the inverse
+and do not invert estimated curves. Its role is to show that the grouping loss
+is the first of a family of source quantities: mean, variance, and then the
+whole distribution of $\eta$ at a level govern the blind spot at increasing
+budgets (Figure~\ref{fig:regimes}b).
+
+\subsection{Budget shared across levels}
+
+For a finite cell table with bin masses $q_b$, group shares $\pi_{k\mid b}$ and
+cell accuracies $t_{bk}$, the largest downward movement under an overall budget
+is the value of
+\begin{align*}
+ \min_{w\ge0}\ &\sum_b q_b\sum_k\pi_{k\mid b}\,w_{bk}\,t_{bk}\quad\text{subject to}\\
+ &\sum_k\pi_{k\mid b}w_{bk}=1\ \ \forall b,\qquad
+ \sum_b q_b\sum_k\pi_{k\mid b}(w_{bk}-1)^2\le\rho .
+\end{align*}
+The objective is linear and the constraints are convex, and $w\equiv1$ is
+strictly feasible for $\rho>0$, so the Karush--Kuhn--Tucker conditions
+characterise the optimum:
+\[
+  w_{bk}=\Big(1-\frac{t_{bk}-\nu_b}{2\lambda}\Big)_+ ,
+\]
+with $\nu_b$ chosen so that the weights of bin $b$ average to one and
+$\lambda>0$ so that the budget is met. For fixed $\lambda$ each $\nu_b$ is found
+exactly by sorting the cells of the bin; the budget spent is decreasing in
+$\lambda$, which is found by bisection. When no weight is truncated this is the
+tilt of Theorem~\ref{thm:blind}(ii) and the value is
+$\sqrt{\rho\sum_bq_b G_b}$, with $G_b$ the between-group variance in bin $b$.
+The implementation agrees with a general-purpose constrained solver to
+$2\times10^{-8}$ on random tables and reproduces the square-root law to
+$10^{-13}$ inside its range (script \texttt{theory\_checks.py} in the
+code release).
+
+\section{Estimation Details}
+\label{app:estimator}
+
+\paragraph{Score-balanced groups.} On the fitting set every group holds exactly
+(up to rounding) the share $1/K$ of every fine bin. For weights $w_{bk}$ with
+$\sum_k w_{bk}/K=1$ in each coarse bin, the reweighted mass of a fine bin $j$
+inside $b$ is its original mass times $\sum_k w_{bk}/K=1$. On new data the
+shares are equal up to sampling error; the Kolmogorov--Smirnov distances in
+Section~\ref{sec:stress} measure the resulting deviation.
+
+\paragraph{Unbiasedness of~\eqref{eq:debiased}.} Fix the cells and the shares
+$\pi_k$ of one bin, let $p_k$ be the cell accuracies and $\hat p_k$ independent
+binomial proportions from $n_k$ labels. Then
+$\sum_k\pi_k(\hat p_k-\bar p)^2=\sum_k\pi_k\hat p_k^2-(\sum_k\pi_k\hat p_k)^2$
+has expectation $\sum_k\pi_k(p_k-\sum_j\pi_jp_j)^2+\sum_k\pi_k(1-\pi_k)v_k$ with
+$v_k=p_k(1-p_k)/n_k$, and $\hat p_k(1-\hat p_k)/(n_k-1)$ is unbiased for $v_k$.
+The correction is exact for the cell table; it does not address the bias from
+fitting the cells, which is why cells are fitted on separate data.
+
+
+\paragraph{Negative control.} In a simulation with $\eta=S$, so that $\GL=0$, and
+with $R=S$, naive grouping reports a positive value because accuracy varies
+with the score inside a bin. In units of $10^{-4}$, the noise-corrected
+estimate averages \CtrlCoarse{} with naive groups and \CtrlBalanced{} with
+balanced groups; the uncorrected balanced estimate is \CtrlPlug. The ratio
+\CtrlRatio{} missed our threshold of 0.1; the population ratio is 0.04, and
+the difference is within the Monte Carlo error of 200 repetitions. The confidence bound was
+zero in every repetition.
+
+\begin{algorithm}[H]
+\caption{Blind-spot analysis of a classifier on source data}
+\label{alg:main}
+\begin{algorithmic}[1]
+\Require labelled validation data with confidence and features; $J,m,K$; budgets $\rho$
+\State split the data into fitting, rate and evaluation sets
+\State on the fitting set: $J$ coarse and $Jm$ fine confidence bins; fit the statistic $R$; cut every fine bin into $K$ groups by $R$
+\State on the rate set: counts $n_{bk}$ and accuracies $\hat p_{bk}$ of the cells
+\State on the evaluation set (no labels): shares $\pi_{k\mid b}$ and masses $q_b$
+\State \Return $\widehat{\GL}{}^R$ from~\eqref{eq:debiased} and the band $\pm\sqrt{\rho\,\widehat{\GL}{}^R}$
+\State for each $\rho$: worst weights (Appendix~\ref{app:large}), per coarse cell or, in the exact variant, per fine cell with fine-bin masses fixed; apply to the evaluation labels; report the realised change, its bootstrap interval and the movement of the confidence distribution
+\end{algorithmic}
+\end{algorithm}
+
+\section{The Witness Bound}
+\label{app:witness}
+
+\paragraph{Proof of Proposition~\ref{prop:witness}(i).} Write
+$h(M)=\E_P[H\mid M]$. Since $H$ and $h$ lie in $[0,1]$ and $s\le1$, the
+weights $w^\pm=1\pm s(H-h(M))$ are non-negative, and $\E_P[w^\pm\mid M]=1$, so
+both are within-score tilts with $Q_M=P_M$. Their budget is
+$\E_P[(w^\pm-1)^2]=s^2V_H\le\rho$. Under Assumption~\ref{ass:cov} the accuracy
+of the target with density ratio $w^\pm$ is
+$\E_P[w^\pm C]=\Acc_P\pm s\,\E_P[(H-h(M))\,C]=\Acc_P\pm s\,\theta_H$. An
+estimate that depends on the target through $Q_M$ returns the same value on
+both targets, whose accuracies differ by $2s|\theta_H|$, so its error on one
+of them is at least $s|\theta_H|$; and $s\ge\min(1,2\sqrt\rho)$ because
+$V_H\le\frac14$. If $V_H=0$ then $H=h(M)$ almost surely, $\theta_H=0$, and the
+statement holds trivially with $s=1$. \qed
+
+\paragraph{Relation to the grouping loss.} Because $H$ is a function of the
+input, $\theta_H=\E_P[\Cov_P(\eta,H\mid M)]$, and by the Cauchy--Schwarz
+inequality $|\theta_H|\le\sqrt{\GL\cdot V_H}$ with $\GL=\E_P[\GL(M)]$. Hence
+$s|\theta_H|\le\sqrt{\rho\,\GL}$, in agreement with Theorem~\ref{thm:blind}
+at $Q_M=P_M$, with equality when $H-h(M)$ is a fixed multiple of
+$\eta-\mu(M)$ and $\rho\le V_H$.
+The witness bound is the part of the blind spot that lies along one score.
+
+\paragraph{Proof of Proposition~\ref{prop:witness}(ii).} Let the rows be
+independent with laws $P_1,\dots,P_n$ and $P=\frac1n\sum_iP_i$. Put
+$a^*(m)=\E_P[U\mid M=m]$ and $d^*(m)=\E_P[W\mid M=m]$. The identity
+$\Var(U\mid M)-\Var(W\mid M)=\Cov(C,H\mid M)$ gives
+\begin{align*}
+  \E_P f_{a^*}&=\E_P\Var(U\mid M)-\E_P\Var(W\mid M)-\E_P(d-d^*)^2\\
+  &=\theta_H-\E_P(d-d^*)^2\le\theta_H .
+\end{align*}
+Both squares in $f_a$ lie in $[0,1]$, so $|f_a|\le1$ and
+$1+\lambda f_a\ge0.6$. By independence and the inequality between the
+geometric and the arithmetic mean,
+\begin{align*}
+  \E\prod_{i=1}^n\big(1+\lambda f_{a^*}(Z_i)\big)
+  &=\prod_{i=1}^n\big(1+\lambda\E_{P_i}f_{a^*}\big)\\
+  &\le\big(1+\lambda\E_Pf_{a^*}\big)^n\le(1+\lambda\theta_H)^n .
+\end{align*}
+By Markov's inequality the product at $a^*$ is below
+$(1+\lambda\theta_H)^n/\alpha$ with probability at least $1-\alpha$. The
+infimum over $a$ is not larger than the value at $a^*$, so on that event
+$e^{\ell}<(1+\lambda\theta_H)^n/\alpha$, which is $L<\theta_H$. \qed
+
+\paragraph{The variance-adaptive bound.} The scale $s$ of part~(i) contains
+the unknown $V_H$; replacing it by an estimate would not keep the level. The
+adaptive bound spends part of the level on an upper confidence bound instead.
+
+\begin{corollary}[Variance-adaptive bound]
+\label{cor:adaptive}
+In the setting of Proposition~\ref{prop:witness}(ii), fix in addition a
+function $c$ of the bin with values in $[0,1]$ and levels
+$\alpha_1+\alpha_2=\alpha$ before the labelled rows are seen. Let $L$ be
+computed at level $\alpha_1$ and
+\[
+  \overline V=\min\Big\{\tfrac14,\ \frac1n\sum_{i=1}^n\big(H_i-c(M_i)\big)^2
+  +\sqrt{\frac{\log(1/\alpha_2)}{2n}}\Big\}.
+\]
+With probability at least $1-\alpha$, simultaneously for all $\rho\ge0$,
+every $M$-only estimate has an error of at least
+$\min(1,\sqrt{\rho/\overline V})\,L_+$ on one of the two targets of
+part~(i).
+\end{corollary}
+
+\begin{proof}
+The variables $(H_i-c(M_i))^2$ are independent with values in $[0,1]$, and the
+mean of their expectations is $\E_P(H-c(M))^2=V_H+\E_P(c-h)^2\ge V_H$.
+Hoeffding's inequality, which does not need identical laws, gives
+$V_H\le\overline V$ outside an event of probability $\alpha_2$ (the cap
+$\frac14$ is an upper bound for $V_H$ in any case), and
+Proposition~\ref{prop:witness}(ii) gives $\theta_H\ge L$ outside an event of
+probability $\alpha_1$. By the union bound both hold with probability at
+least $1-\alpha$; no independence between the two statistics is used. On
+that event, for every $\rho$,
+$\min(1,\sqrt{\rho/\overline V})\le\min(1,\sqrt{\rho/V_H})=s$ and
+$L_+\le|\theta_H|$, so the stated quantity is at most $s|\theta_H|$, the
+bound of part~(i). Neither event involves $\rho$, hence the statement holds
+for all budgets at once. The tilts of part~(i) are defined with the population
+quantities $h$ and $V_H$, not with estimates, so their non-negativity and
+their budget are not affected by sampling error.
+\end{proof}
+
+\noindent Everything that the corollary and part~(ii) require to be fixed in
+advance (bin edges, $d$, $c$, $\lambda$, the orientation of $H$ and, where a
+partner is chosen, the partner) is computed from the fitting half; given
+that half the labelled rows are independent, which is all the proofs use.
+We set $\alpha_2=0.2\,\alpha$ before the confirmation.
+
+\paragraph{Size of the bound.} Let $\hat a(m)$ be the mean of $U$ over the
+labelled rows in bin $m$, $e_i=(U_i-\hat a(M_i))^2$, $r_i=(W_i-d(M_i))^2$,
+and
+\[
+  \hat\theta=\frac1n\sum_i(e_i-r_i),\quad
+  \hat\tau=\frac1n\sum_i(e_i+r_i^2),\quad
+  \hat m_2=\frac1n\sum_i(e_i-r_i)^2 .
+\]
+Write $\kappa_+=(-0.4-\log0.6)/0.16<0.70$ and
+$\kappa_-=(0.4-\log1.4)/0.16>0.39$.
+
+\begin{proposition}[Size of the witness bound]
+\label{prop:size}
+In the setting of Proposition~\ref{prop:witness}(ii):
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item[(a)] For every sample,
+\begin{align*}
+  L&\ge\hat\theta-\kappa_+\lambda\,\hat\tau-\frac{\log(1/\alpha)}{n\lambda},\\
+  L&\le\frac1\lambda\Big(\exp\Big\{\lambda\hat\theta-\kappa_-\lambda^2\hat m_2
+     -\frac{\log(1/\alpha)}{n}\Big\}-1\Big).
+\end{align*}
+In particular $L>0$ requires
+$\hat\theta>\kappa_-\lambda\hat m_2+\log(1/\alpha)/(n\lambda)
+\ge1.26\sqrt{\hat m_2\log(1/\alpha)/n}$, whatever the bet.
+\item[(b)] If the rows are i.i.d.\ from $P$ and the monitor has $B$ bins,
+then with probability at least $1-\beta$
+\[
+  L\ \ge\ \theta_d-\kappa_+\lambda\,\tau-\frac{\log(1/\alpha)}{n\lambda}
+  -\frac{B}{4n}-\sqrt{\frac{2\log(1/\beta)}{n}},
+\]
+where $\theta_d=\theta_H-\E_P(d-d^*)^2$ and
+$\tau=\E_P\Var(U\mid M)+\E_P(W-d(M))^4$.
+\item[(c)] Hence, if $\tau>0$, for $\varepsilon>0$ and the bet
+$\lambda=\sqrt{\log(1/\alpha)/(\kappa_+\tau n)}$,
+$L\ge\theta_d-\varepsilon$ with probability at least $1-\beta$ whenever
+\[
+  n\ \ge\ \max\Big\{\frac{4\big(2\sqrt{\kappa_+\tau\log(1/\alpha)}
+  +\sqrt{2\log(1/\beta)}\big)^2}{\varepsilon^2},\ \frac{B}{2\varepsilon},\
+  \frac{\log(1/\alpha)}{0.16\,\kappa_+\tau}\Big\};
+\]
+the last term is the condition $\lambda\le0.4$. If $\tau=0$, part~(b) with
+$\lambda=0.4$ applies.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The function $x\mapsto(x-\log(1+x))/x^2$ is decreasing on $(-1,\infty)$,
+so for $|x|\le0.4$ it lies between its values $\kappa_-$ at $0.4$ and
+$\kappa_+$ at $-0.4$: $x-\kappa_+x^2\le\log(1+x)\le x-\kappa_-x^2$. We apply
+this with $x=\lambda f_a(Z_i)$. Both squares in $f_a$ lie in $[0,1]$, so
+$f_a(Z_i)^2\le\max\{(U_i-a)^4,r_i^2\}\le(U_i-a)^2+r_i^2$ and
+\begin{align*}
+  \sum_i\log\big(1+\lambda f_a(Z_i)\big)\ \ge\ {}&
+  \lambda(1-\kappa_+\lambda)\sum_i(U_i-a(M_i))^2\\
+  &-\lambda\sum_ir_i-\kappa_+\lambda^2\sum_ir_i^2 .
+\end{align*}
+Since $1-\kappa_+\lambda>0$, the right-hand side is smallest at $a=\hat a$,
+where it equals $n\lambda(\hat\theta-\kappa_+\lambda\hat\tau)$. This bounds
+$\ell$ from below, and $e^y-1\ge y$ gives the first inequality. For the
+second, $\ell$ is at most the sum at $a=\hat a$, which is at most
+$n\lambda\hat\theta-\kappa_-\lambda^2n\hat m_2$, and $L$ is increasing in
+$\ell$. The last claim is the positivity of the exponent, minimised over
+$\lambda$.
+
+(b) Let $G=\hat\theta-\kappa_+\lambda\hat\tau
+=\frac1n\big[(1-\kappa_+\lambda)S-R-\kappa_+\lambda R_2\big]$ with
+$S=\min_a\sum_i(U_i-a(M_i))^2$, $R=\sum_ir_i$ and $R_2=\sum_ir_i^2$. If one
+row is replaced, the sum inside the minimum changes by at most $1$ for every
+$a$, so $S$ changes by at most $1$, and so do $R$ and $R_2$; hence $G$
+changes by at most $2/n$, and the bounded-difference inequality gives
+$G\ge\E G-\sqrt{2\log(1/\beta)/n}$ with probability at least $1-\beta$. Given
+the bin counts $N_m$, the rows of a bin are i.i.d., so
+$\E[S\mid N]=\sum_m(N_m-1)_+\Var(U\mid M=m)
+\ge\sum_mN_m\Var(U\mid M=m)-B/4$, and
+$\E S\ge n\,\E_P\Var(U\mid M)-B/4$. Further
+$\E R=n\,[\E_P\Var(W\mid M)+\E_P(d-d^*)^2]$ and $\E R_2=n\,\E_P(W-d)^4$.
+With $\E_P\Var(U\mid M)-\E_P\Var(W\mid M)=\theta_H$ this gives
+$\E G\ge\theta_d-\kappa_+\lambda\tau-B/(4n)$, and (a) completes the proof.
+
+(c) At this bet, $\kappa_+\lambda\tau+\log(1/\alpha)/(n\lambda)
+=2\sqrt{\kappa_+\tau\log(1/\alpha)/n}$. The first condition on $n$ makes the
+sum of this term and $\sqrt{2\log(1/\beta)/n}$ at most $\varepsilon/2$, the
+second makes $B/(4n)\le\varepsilon/2$, and the third is $\lambda\le0.4$.
+\end{proof}
+
+\noindent The proposition names what the number of labels depends on. The
+\emph{signal} is $\theta_d$: the covariance along $H$ within bins, less what
+is lost by offsets fitted on other data. To assert a blind spot of $e$ at
+budget $\rho$ one needs $L\ge e/s$ with $s$ the scale of the bound, so
+$\varepsilon=\theta_d-e/s$: the budget enters through the scale only, and no
+sample size suffices when $\theta_d\le e/s$. The \emph{level} enters through
+$\log(1/\alpha)$ and is multiplied by the variance term $\tau$. The
+\emph{number of bins} enters additively, through the bias $B/(4n)$ of
+within-bin variances computed around estimated means; a cell-wise bound pays
+for the bins in the level of every cell. Part~(a) shows why few labels give
+nothing: the plug-in $\hat\theta$ must exceed a multiple of
+$\sqrt{\hat m_2\log(1/\alpha)/n}$ before $L$ is positive.
+
+\paragraph{A planning formula.} Expanding the logarithm to second order at
+the bin means gives the approximation
+\begin{equation}
+  L(n)\approx\theta_d-\frac1n\sum_m\Var(U\mid M=m)-\frac{\lambda\,m_2}{2}
+  -\frac{\log(1/\alpha)}{n\lambda},
+  \label{eq:plan}
+\end{equation}
+with $m_2=\E_Pf_{a^*}^2$; it is not a guarantee. We evaluate it with the
+three population quantities replaced by their values on the whole labelled
+half and compare it with the median of $L$ over 20 random subsamples of $n$
+rows (Table~\ref{tab:witnessplan}). On the ImageNet validation set, where the
+formula was developed, it is within 0.3 points of the observed value in
+\WPlanValWithin{} of \WPlanValCells{} classifier--size cells (largest
+difference \WPlanValMax) and gives the smallest size with a one-point bound
+for \WPlanValFirstSame{} of the \WPlanValReach{} classifiers that reach one.
+For the median classifier $\theta_d$ is \WPlanThetaMed{} points and a
+one-point bound at $\rho=0.1$ needs $L\ge\WPlanNeedL$: with 500 rows the bin
+term of~\eqref{eq:plan} is \WPlanTermBinsA{} and the two betting terms are
+\WPlanTermBetA{} points, with 5{,}000 rows they are \WPlanTermBinsD{} and
+\WPlanTermBetD. We then fixed the formula and three predictions (eighth
+amendment; W7 to W9) before any size curve was computed on ImageNet-Sketch,
+ImageNetV2 or the income task; all three held. The formula is within 0.3
+points in \WPlanWithin{} of \WPlanCells{} cells and within 0.6 in all
+(largest \WPlanMax), the predicted and observed numbers of pairs at one point
+differ in \WPlanCombosDiffer{} of \WPlanCombos{} population--size
+combinations, by one, and the smallest size with a one-point bound
+(\WPlanFirstLo{} to \WPlanFirstHi{} rows) is the predicted one for
+\WPlanFirstSame{} of the \WPlanReach{} pairs that reach it; on the income
+task formula and observation agree that no size up to 48{,}917 rows gives one
+point. These comparisons use moments from the labelled half from which the
+subsamples are drawn, so they show how well~\eqref{eq:plan} describes the
+curve. As a forecast, with moments from the fitting half alone (a post hoc
+check without prediction), it is within 0.3 points in \WPlanFitWithin{} of
+the \WPlanCells{} cells, \WPlanFitWithinVtwo{} of 24 on ImageNetV2 where the
+fitting half has 5{,}000 rows, and within 0.6 in all (largest \WPlanFitMax);
+this would not have met the threshold of 65 cells that we had fixed. The
+two sides of part~(a) held in all \WPlanSamples{} subsamples; $L$
+exceeds the lower side by \WPlanLowerGapLo{} to \WPlanLowerGapHi{} points and
+is within \WPlanUpperGapHi{} points of the upper side. The sufficient size of
+part~(b), evaluated at $\beta=\frac12$ for a one-point bound, is
+\WPlanSuffRatioLo{} to \WPlanSuffRatioHi{} times the smallest size at which
+the bound reached one point. Part~(b) is a guarantee for the true population
+quantities; with plug-in values the sufficient size is an estimate, and a
+conservative one.
+
+\begin{table}[t]
+\caption{Number of classifiers whose plain bound reaches one point at
+$\rho=0.1$ as a function of the number of labelled rows: observed (median of
+$L$ over 20 subsamples) and according to the planning
+formula~\eqref{eq:plan}. Diff.: absolute difference between formula and
+observed $L$ in points over the cells of the three confirmation populations
+(median, largest). ImageNetV2 has 5{,}000 rows per half. $^\dagger$Data on
+which the formula was developed.}
+\label{tab:witnessplan}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Val.$^\dagger$ (18)} & \multicolumn{2}{c}{Sketch (6)} & \multicolumn{2}{c}{V2 (6)} & \multicolumn{2}{c}{Diff.}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Labelled rows & obs. & plan & obs. & plan & obs. & plan & med. & max\\
+\midrule
+\tabinput{generated/table_witness_plan.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Counting labels.} The fitting half of our main procedure is
+labelled: the offsets, the orientation of $H$ and the second moment for the
+bet use its labels. A population of $N$ labelled rows, analysed in both
+directions, therefore spends $N$ labels, the number given in
+Table~\ref{tab:witness}; Table~\ref{tab:witnesssize} varies the labelled half
+only and keeps 25{,}000 labelled images for fitting.
+Table~\ref{tab:witnesslabels} counts in three ways on the ImageNet validation
+set. (i)~\emph{Equal split}: a total number of labels, half for fitting and
+half as labelled rows, everything fitted again for every draw. With 2{,}000
+labels the plain (adaptive) bound reaches one point for \WBudK{} (\WBudAdK)
+classifiers, with 20{,}000 for \WBudG{} (\WBudAdG) and with 50{,}000 for
+\WBudH{} (\WBudAdH); at 5{,}000 labels the adaptive scale raises the count
+from \WBudD{} to \WBudAdD. (ii)~\emph{Fitting without labels}: bins,
+centres $c$ (bin means of $H$), offsets $d=(p-q)/2$ with $p$ and $q$ the bin
+means of the confidence and of $H$, and the bet (with the working second
+moment $\overline{p(1-p)q(1-q)}$) are computed from unlabelled rows, and $H$
+is used as given. Proposition~\ref{prop:witness}(ii) and
+Corollary~\ref{cor:adaptive} apply unchanged, because nothing depends on the
+labelled rows; a miscalibrated confidence makes $d$ worse and the bound
+smaller. (iii)~Labelled fitting on 25{,}000 further labels, as in
+Table~\ref{tab:witnesssize}. From 1{,}000 to 5{,}000 labels, fitting without
+labels gives counts at least as large as the equal split; at 10{,}000 the
+equal split gives more.
+These analyses followed a further critical reading and carry no prediction;
+the rule for fitting without labels had also been tried on the three
+populations of the confirmation (first direction: one point for
+\WNolSkOne{} of 6 classifiers on ImageNet-Sketch, \WNolVtwoOne{} of 6 on
+ImageNetV2, \WNolIncomeOne{} of 2 on the income task). We therefore fixed the
+rule and three predictions (ninth amendment; W10 to W12) before applying it
+to the 450 ImageNet-C pairs, on which no result of this variant existed; all
+three held. The plain bound is positive for \WNolIncPos{} pairs and at least
+one point for \WNolIncOne{} (first direction alone: \WNolIncFirstOne), its
+median is \WNolIncMed{} points against a predicted 0.70, and it is zero for
+all pairs with random bits. With labelled fitting, which takes twice the labels in each
+direction, the count is \WIncOne{} and the median \WIncMed; the bound without fitting labels
+is larger for \WNolIncLarger{} pairs, both are zero for \WNolIncTieZero, and
+it is smaller for \WNolIncSmaller. Over ten random splits of each domain
+the count is \WTenOneLo{} to \WTenOneHi{} and the median \WTenMedLo{} to
+\WTenMedHi{} points. One direction alone uses 2{,}500 labels per domain
+(\WNolIncFirstOne{} pairs, median \WNolIncFirstMed); the smaller bound of
+both directions uses all 5{,}000.
+
+\paragraph{The offset without labels.} Let $\mu(M)$ be the accuracy of a bin
+and take the offset $d=(r-q)/2$ for a guess $r(M)$ of $\mu(M)$. Since
+$d^*=(\mu-q)/2$, the target of the bound in
+Proposition~\ref{prop:size} is
+\[\theta_d\;=\;\theta_H-\tfrac14\,\E_P\big(r(M)-\mu(M)\big)^2 :\]
+the bound keeps its level for every guess fixed in advance and loses a
+quarter of the mean squared error of the guess. The bin confidence, $r=p$,
+loses a quarter of the squared calibration error of the binned confidence.
+The agreement rate, $r=q$, gives $d=0$ and loses
+$\tfrac14\E_P(q-\mu)^2$. The identity concerns the population target; in a
+finite sample the estimated $p$ and $q$ add their own error.
+
+The zero offset was proposed in a further critical reading, after the
+confirmation above, and the comparison on the data of
+Table~\ref{tab:witnessoffset} marked $\dagger$ carries no prediction. In the
+first split direction of ImageNet-C the plain bound reaches one point for
+\WOffIncConf{} pairs with $r=p$ and for \WOffIncZero{} with $d=0$ (adaptive:
+\WOffIncAdConf{} and \WOffIncAdZero; over ten random splits
+\WOffIncConfLo--\WOffIncConfHi{} against \WOffIncZeroLo--\WOffIncZeroHi);
+pair by pair it is larger with $d=0$ for \WOffIncZeroWin, zero with both for
+\WOffIncTie{} and smaller for \WOffIncConfWin. Labelled fitting, with
+5{,}000 labels per domain, gives \WOffIncLab, and the 2{,}500 labels split
+equally between fitting and labelled rows \WOffIncEq. In the smaller of two
+directions the counts are \WOffIncConfBoth{} and \WOffIncZeroBoth. On the
+income task the order is reversed (median \WOffIncomeConfMed{} against
+\WOffIncomeZeroMed{} points): two models of a noisy binary label agree on
+92\% of the rows and are correct on 82\%, so $q$ is far from $\mu$, while
+the confidence is calibrated. Neither guess dominates, and which is better
+cannot be read from unlabelled rows. The larger of the two bounds, each at
+level $\alpha/2$, is valid by the union bound and needs no choice; on
+ImageNet-C it reaches one point for \WOffIncComb{} pairs.
+
+We fixed this rule and four predictions (tenth amendment; W13 to W16) and
+applied them to populations on which no witness bound had been computed
+(one direction; lower part of Table~\ref{tab:witnessoffset}): the six tumour
+classifiers on the two unseen hospitals and on held-out source patches, each
+with the next classifier as second model, and the two income models on 50
+further populations. All four held. On the hospitals the bound with $d=0$
+is larger for \WOffHospZeroWin{} of 12 pairs, which is the predicted
+minimum; for the other \WOffHospTie{} both bounds are zero. On the income
+populations the two bounds differ in \WOffStDiffer{} pairs and $r=p$ gives
+the larger one in all of them. Either bound is positive in \WOffCombBase{} of
+the 118 pairs; the combined bound is positive in \WOffCombPos{} of these, at a
+median ratio of \WOffCombRatio{} to the larger one, and zero for all
+\WOffNoiseZero{} pairs with random bits. In all \WOffSignBase{} pairs in
+which the two bounds differ, the larger one belongs to the guess with the
+smaller loss as estimated on the labelled rows. The bounds are small on
+these tasks: the combined bound reaches one point for \WOffHospOne{}
+hospital pairs (adaptive: \WOffHospAdOne), at most \WOffSrcMax{} points on
+the held-out source, where accuracy is 99\%, and at most \WOffStMax{} points
+on the income populations.
+
+\paragraph{A fixed pool of rows.} Patches of one slide are dependent, and
+Proposition~\ref{prop:witness}(ii) needs independent labelled rows. A
+statement about the patches at hand is available, but not for the procedure
+above, in which bins and offsets are fitted on the rows that were not drawn
+and therefore depend on the draw. Fix a pool of $N$ rows with empirical law
+$P_N$, and let $\theta_N=\E_{P_N}[\Cov_{P_N}(C,H\mid M)]$ and
+$V_N=\E_{P_N}[\Var_{P_N}(H\mid M)]$.
+
+\begin{proposition}[Fixed pool]
+\label{prop:pool}
+As in Proposition~\ref{prop:witness}, let $d$ take values in
+$[-\tfrac12,\tfrac12]$ and $\lambda\in(0,0.4]$. Let the bins, the score $H$,
+$d$ and $\lambda$ be
+functions of the unlabelled outputs of all $N$ rows, and let the labels be
+revealed on $n$ rows drawn uniformly without replacement. With $L$ as in
+Proposition~\ref{prop:witness}(ii) on the drawn rows, $\theta_N\ge L$ with
+probability at least $1-\alpha$ over the draw. On this event, for every
+$\rho\ge0$, every $M$-only estimate has an error of at least
+$\min(1,\sqrt{\rho/V_N})\,L_+$ on one of the two reweightings of the pool
+given by Proposition~\ref{prop:witness}(i) for $P_N$; the scale is one if
+$V_N=0$, in which case $\theta_N=0$.
+\end{proposition}
+
+\begin{proof}
+Let $a^*(m)$ be the mean of $U$ over the rows of the pool in bin $m$ and
+$y_i=1+\lambda f_{a^*}(Z_i)$ for $i=1,\dots,N$. These are fixed numbers in
+$[0.6,1.4]$, and by the identity in the proof of
+Proposition~\ref{prop:witness} their mean is
+$1+\lambda\big(\theta_N-\E_{P_N}(d-d^*)^2\big)\le1+\lambda\theta_N$. For a
+uniform draw $S$ of $n$ rows, $e^{\ell}\le\prod_{i\in S}y_i$ and
+\begin{align*}
+\E_S\prod_{i\in S}y_i&=\binom Nn^{-1}\sum_{|s|=n}\,\prod_{i\in s}y_i\\
+&\le\Big(\frac1N\sum_{i=1}^Ny_i\Big)^{n}\le(1+\lambda\theta_N)^n .
+\end{align*}
+The first inequality is Maclaurin's inequality for elementary symmetric
+means; it also follows from Hoeffding's comparison of sampling without and
+with replacement~\cite[Theorem~4]{hoeffding1963probability}, applied to the
+convex function $\exp$ of $\sum_{i\in S}\log y_i$. Markov's inequality and
+the inversion of Proposition~\ref{prop:witness}(ii) give the first claim.
+Part~(i) of that proposition holds for every law, in particular for $P_N$,
+and $V_N$ is computed from the unlabelled outputs.
+\end{proof}
+
+The rows of the pool may depend on each other in any way. The statement
+concerns these rows and nothing beyond them: no other slide, patient,
+hospital or population. The larger of two such bounds with different
+offsets, each at level $\alpha/2$, is again valid. The numbers of W13 to W16
+are the pre-specified comparison of the two offsets; for the tumour
+populations these patch-level comparisons are descriptive. The following
+post hoc analysis (eleventh amendment, no prediction) uses a different
+sampling design, for which Proposition~\ref{prop:pool} gives a guarantee for
+the pool: each of the 118 pairs is treated as a fixed pool, everything is
+fitted on the unlabelled outputs of all its rows, and the labelled half of
+the confirmation serves as the draw, at the same levels.
+On the hospitals the bound with $d=0$ is larger for \WPoolHospZeroWin{} of
+12 pairs and both are zero for \WPoolHospTie; on the income populations
+$r=p$ gives the larger bound in all \WPoolStConfWin{} pairs in which the two
+differ; the combined bound is positive in \WPoolCombPos{} of the
+\WPoolCombBase{} pairs with a positive single bound (median ratio
+\WPoolCombRatio), zero for all 118 pairs with random bits, and reaches one
+point for \WPoolHospOne{} hospital pairs and no other. With the known $V_N$
+as scale it reaches one point for \WPoolHospExactOne{} hospital pairs and
+\WPoolStExactOne{} income pairs. With all labels, which the procedure does
+not use, $\theta_N$ is above the bound in all 118 pairs.
+
+The outcome of W13 met its threshold exactly. With the procedure of the
+confirmation repeated on 20 random splits, with each of the 20 slides
+removed and with each of the 17 patients removed, the bound with $d=0$ is
+larger for \WSplitLo{} or \WSplitHi{} of the 12 pairs in all
+\WSplitCases{} cases and smaller in none of the \WSplitEvals{} evaluations.
+These repetitions share the data and describe sensitivity.
+
+\begin{table*}[t]
+\caption{Witness bound fitted without labels at $\rho=0.1$ (plain bound,
+points), one split direction: offset from the bin confidence ($r=p$), zero
+offset ($d=0$), and the larger of the two at half the level each. Labels:
+labelled rows per population. ``$\ge1$'': pairs with a bound of at least one
+point; med.: median over pairs. Last columns: pairs in which the bound with
+$d=0$ is larger or smaller than with $r=p$. $^\dagger$Compared post hoc; the
+populations below the line were analysed after the combined rule and four
+predictions were fixed.}
+\label{tab:witnessoffset}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{$r=p$} & \multicolumn{2}{c}{$d=0$} & \multicolumn{2}{c}{Larger of two} & \multicolumn{2}{c}{$d=0$ against $r=p$}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Population & Pairs & Labels & $\ge1$ & med. & $\ge1$ & med. & $\ge1$ & med. & larger & smaller\\
+\midrule
+\tabinput{generated/table_witness_offset.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Bins and labels together.} Table~\ref{tab:witnessgrid} crosses the
+number of bins with the number of labelled rows. With 25{,}000 labelled rows
+the count does not depend on the number of bins; with 2{,}500 it falls from
+\WGridTwentyC{} classifiers at 20 bins to \WGridFiveHundredC{} at 500, and
+with 5{,}000 from \WGridTwentyD{} to \WGridFiveHundredD. This is the term
+$B/(4n)$ of Proposition~\ref{prop:size}(b): a fine monitor needs more labels.
+
+\paragraph{Level.} Each bound of a family is computed at the level divided by
+the number of pairs. Dividing further by two (both split directions) or four
+(both directions and both versions of the bound) leaves the number of the 14
+confirmation pairs with a plain bound of at least one point at \WLevelA,
+\WLevelB{} and \WLevelC, and with an adaptive bound at \WLevelAdA,
+\WLevelAdB{} and \WLevelAdC{} (one adaptive bound, \WLevelEdgeA{} points at the
+original level, is \WLevelEdgeC{} at the last).
+
+\begin{table}[t]
+\caption{Classifiers (of 18, ImageNet validation set) whose bound reaches one
+point at $\rho=0.1$, by number of labels, for three designs: labels split
+equally between fitting and labelled rows; fitting on 25{,}000 unlabelled
+images; fitting on 25{,}000 further labelled images. Median over 20 draws;
+100 bins; pl.: plain, ad.: adaptive.}
+\label{tab:witnesslabels}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Equal split} & \multicolumn{2}{c}{Unlabelled fit} & \multicolumn{2}{c}{+25{,}000 labels}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Labels & pl. & ad. & pl. & ad. & pl. & ad.\\
+\midrule
+\tabinput{generated/table_witness_labels.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Classifiers (of 18) whose plain/adaptive bound reaches one point at
+$\rho=0.1$, by number of bins and of labelled rows (ImageNet validation set;
+25{,}000 labelled images for fitting; median over 20 subsamples; last column:
+smaller of two halves).}
+\label{tab:witnessgrid}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Bins & 1{,}000 & 2{,}500 & 5{,}000 & 10{,}000 & 25{,}000\\
+\midrule
+\tabinput{generated/table_witness_grid.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Computation and choices.} The sum in $\ell$ separates over bins. In
+one bin, with $x=U-a$ and $q=(W-d)^2$, the second derivative of
+$\log(1+\lambda(x^2-q))$ in $a$ has the sign of $1-\lambda(q+x^2)\ge0.2$, so
+each bin is a one-dimensional convex problem, solved by bisection on the
+derivative; a cushion is subtracted so that the reported value is not above
+the infimum. From the fitting half we take the bin edges, the offsets $d$
+(bin means of $W$), the orientation of $H$ ($H$ is replaced by $1-H$ if its
+pooled within-bin covariance with correctness is negative there), and the bet
+$\lambda=\min\{0.4,\sqrt{2\log(1/\alpha)/(n\,m_2)}\}$ with $m_2$ the mean
+square of $f$ on the fitting half. Each half serves once for fitting and once
+as the labelled half, and the smaller of the two bounds is reported. The two
+directions fit slightly different bin edges; the smaller bound is valid at
+the same level for the monitor of either direction named in advance, and a
+statement about both monitors at once would use half the level each. For the
+variance-adaptive bound (Corollary~\ref{cor:adaptive}) the centres $c$ are
+the bin means of $H$ on the fitting half, $\alpha_2=0.2\,\alpha$ and
+$\alpha_1=0.8\,\alpha$. Within a family of classifier--population pairs the level is
+divided by the number of pairs ($\alpha=0.05/14$ for the three populations of
+the confirmation, $0.05/450$ for ImageNet-C, $0.05/18$ for the sample-size
+and bin analyses), so that for one design (rule, direction, number of
+labelled rows) the bounds of all pairs of a family hold together with
+probability 95\%, for all budgets $\rho$ at once. Medians over repeated
+subsamples describe the size of the bound and carry no joint guarantee.
+
+\paragraph{Numerical checks.} The script \texttt{witness\_checks.py} verifies
+part~(i) on 400 random finite laws (weights, bin masses, budget and accuracy
+change to $10^{-15}$) and part~(ii) by exact enumeration of all samples for
+\WCheckLaws{} small laws, including a local search for laws that violate the
+level, and for rows drawn from two different laws: the probability that $L$
+exceeds $\theta_H$ never exceeded $\alpha$, and the expectation of the product
+never exceeded $(1+\lambda\theta_H)^n$. In
+simulations with 100 bins the bound was above the truth in none of 3{,}000
+runs and was positive in none of the runs with zero or negative $\theta_H$.
+For Corollary~\ref{cor:adaptive}, samples of 60 and 120 rows in one bin were
+enumerated for \WCheckAdLaws{} laws with a small variance of $H$ and centres
+that may be wrong: the probability that the adaptive bound exceeds
+$s|\theta_H|$ for some budget between 0.001 and 3 never exceeded $\alpha$,
+and the probability that $\overline V<V_H$ never exceeded $\alpha_2$,
+although for some laws the bound is positive with a scale above the plain
+one with probability above 0.99. For Proposition~\ref{prop:size}, both sides
+of part~(a) held in all \WCheckSizeRuns{} simulated samples, and $L$ was
+never below the right-hand side of part~(b) at $\beta=0.1$ or $0.5$. For
+Proposition~\ref{prop:pool}, every subset was enumerated for \WCheckPoolCases{}
+pools of 8 to 14 rows: the expectation of $e^{\ell}$ never exceeded
+$(1+\lambda\theta_N)^n$, and the probability that the bound exceeds
+$\theta_N$ never exceeded $\alpha$, for each offset and for the larger of the
+two at half the level each.
+
+\paragraph{Development and confirmation.} The bound was developed in an
+exploratory analysis of the 18 classifiers on the ImageNet validation set
+that tried five scores ($\lambda=0.1$, level $0.05/360$). The
+variance-adaptive scale and the rule for $\lambda$ were added afterwards, and
+the procedure and six predictions were fixed in the seventh amendment before
+anything was computed on ImageNet-Sketch, ImageNetV2, ImageNet-C or the
+income task. The validation rows of Tables~\ref{tab:source} and~\ref{tab:witness}
+are therefore results on the data used to develop the procedure, with the
+settings of that analysis; ``fixed partner'' is the next classifier in a
+fixed list and ``chosen partner'' the candidate with the largest covariance
+on the fitting half. Table~\ref{tab:witnesspairs} lists the 14 pairs of the
+confirmation and Table~\ref{tab:witnesssize} the dependence on the number of
+labelled images and of bins. With 500 labelled images the bound reaches one
+point for no classifier (it is positive for \WSizeAPos, \WSizeAPosMax{}
+points) and with 1{,}000 for \WSizeB{} of 18: a small bound from a small
+sample says nothing. The pooled Hoeffding bound
+uses the same score without the product and reaches one point for at most
+\WSizeLinMax{} classifiers at any size; the cell-wise bound reaches it for
+\WBinsCpTwenty{} with 20 bins and for \WBinsCpHundred{} with 100. With random
+bits as the score the bound is zero in all 18 validation cases, all 14 pairs
+of the confirmation and all \WIncPairs{} ImageNet-C pairs.
+
+\begin{table}[t]
+\caption{Witness bound on the three populations of the confirmation
+($\alpha=0.05/14$, 100 bins, fixed partner, smaller of two halves). Cov.:
+plug-in $\theta_H$ in points; Var.: plug-in $V_H$; bounds in points at
+$\rho=0.1$ (last column: plain bound at $\rho=1$). Hoeff.: pooled score with
+Hoeffding's inequality; CP: cell-wise Clopper--Pearson bound.}
+\label{tab:witnesspairs}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Population & Classifier & Acc. & Cov. & Var. & Plain & Adapt. & Hoeff. & CP & $\rho{=}1$\\
+\midrule
+\tabinput{generated/table_witness_pairs.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\caption{Witness bound on the ImageNet validation set as a function of the
+number of labelled images (100 bins; one half, 25{,}000 labelled images, for
+fitting, subsamples of the other half as labelled data; median over 20 random subsamples per classifier)
+and of the number of bins (25{,}000 labelled images; smaller of two halves). ``$\ge1$'':
+number of the 18 classifiers with a bound of at least one point at
+$\rho=0.1$; med.: median bound in points.}
+\label{tab:witnesssize}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Plain} & \multicolumn{2}{c}{Adaptive} & Hoeff. & CP\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & $\ge1$ & med. & $\ge1$ & med. & $\ge1$ & $\ge1$\\
+\midrule
+\tabinput{generated/table_witness_size.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Cell-Wise Clopper--Pearson Bound}
+\label{app:certificate}
+
+This bound is the comparator of Section~\ref{sec:witness}; it was the
+finite-sample statement of the protocol as first frozen.
+
+Cells are fitted on one half of the labelled data. On the other half let
+$n_{bk}$ be the cell counts and $k_{bk}$ the numbers of correct predictions; given
+the cells these are multinomial and binomial. With $\alpha=0.05$ and
+$a=\alpha/(3JK+2J)$ we form one-sided Clopper--Pearson limits at level $a$:
+lower and upper limits $L_{bk},U_{bk}$ for the $JK$ cell accuracies, lower
+limits $\ell_{bk}$ for the $JK$ shares of a cell in its bin, and lower and upper
+limits $\underline q_b,\overline q_b$ for the $J$ bin masses. By the union bound
+all $3JK+2J$ statements hold with probability at least $1-\alpha$.
+
+\begin{proposition}
+On that event, for every choice of one pair of groups $(u_b,v_b)$ per bin and
+of $0\le d_b\le\ell_{bu_b}$ with
+$\sum_b\overline q_b\,d_b^2\,(1/\ell_{bu_b}+1/\ell_{bv_b})\le\rho$, there is a
+reweighting of the cells that keeps all bin masses, has budget at most $\rho$,
+and lowers accuracy by at least
+$\sum_b\underline q_b\,d_b\,(L_{bu_b}-U_{bv_b})_+$.
+\end{proposition}
+\begin{proof}
+Move the share $d_b$ of bin $b$ from group $u_b$ to group $v_b$: the weights are
+$1-d_b/\pi_{u\mid b}$ and $1+d_b/\pi_{v\mid b}$ on these two cells and one
+elsewhere. They are non-negative because $d_b\le\ell_{bu_b}\le\pi_{u\mid b}$,
+and they keep the bin mass. The chi-square cost in bin $b$ is
+$d_b^2(1/\pi_{u\mid b}+1/\pi_{v\mid b})\le d_b^2(1/\ell_{bu_b}+1/\ell_{bv_b})$,
+and its weighted sum over bins is at most the stated budget because
+$q_b\le\overline q_b$. The accuracy changes by
+$\sum_bq_bd_b(p_{bv_b}-p_{bu_b})\le-\sum_b\underline q_b d_b(L_{bu_b}-U_{bv_b})_+$
+when pairs with $L_{bu_b}\le U_{bv_b}$ are given $d_b=0$.
+\end{proof}
+\noindent
+The reported bound maximises the guaranteed decrease over the pairs and the
+$d_b$ (a concave problem solved by bisection on one multiplier). It is a lower
+bound on the largest unseen accuracy decrease along the fitted cells, hence, by
+Proposition~\ref{prop:bracket}, on the blind spot of a monitor that records the
+$J$ bin masses. It is not a statement about the $Jm$-bin histogram: the groups
+are balanced on the fitting half, and in the population their shares of a fine
+bin differ by sampling error, so the reweighting may move fine-bin masses
+slightly. Running the same construction with the $Jm$ fine bins in the place of
+the bins $b$ gives a bound for the $Jm$-bin monitor; with about 25{,}000 labels
+it is close to zero (Section~\ref{sec:stress}). Because it moves mass between two groups per bin
+only and $d_b$ is capped, it stops growing at moderate budgets; this is the
+reason why it is much smaller than the stress-test result. With $J=20$ bins
+and $K=8$ groups along the learned statistic the bound at $\rho=1$ is
+positive in both halves for \CertRaw{} of the 18 classifiers as released and
+for \CertTs{} after temperature scaling; its largest value is \CertMax{}
+points.
+
+\section{Protocol and Predictions}
+\label{app:predictions}
+
+The protocol (file \texttt{ext/PROTOCOL.md} in the code release, with its freeze
+record) was written after an earlier version of this work had been evaluated
+with naive groups, so the analyses are not blind to everything. Known
+beforehand were naive-group estimates for the same classifiers, the fact that
+accuracy on ImageNetV2 is 4 to 6 points lower than on source at matched
+confidence, and that a naive-group estimate is positive in a control without
+grouping loss. Not known were all quantities computed with score-balanced
+groups, all budget-pooled quantities, the known-answer study, the errors of the
+confidence-based estimators on the targets, and the tabular study. Amendment~1
+added bootstrap intervals to the stress test before its results were inspected.
+Amendment~2 added the study of Section~\ref{sec:monitor} after the other studies
+were complete and before any of its outcomes was computed. Amendment~3 added
+its replication on the 75 ImageNet-C domains (predictions M5 to M8) after a
+complete draft of the paper existed and before any feature of the classifiers
+on those domains had been extracted; each new confidence was required to agree
+with the one cached for Section~\ref{sec:natural}, which held for all
+\IncIntegAll{} classifier--domain pairs. Amendment~4 was written after a
+critical reading of the complete draft. It records three checks on the results
+of Section~\ref{sec:monitor} that had been computed from existing result files
+and are reported as not pre-specified, and it adds the exact stress test
+(predictions S4a to S4c) and the selection among second models (P1 to P3)
+before either was computed. Amendment~5 added the histopathology task
+(predictions C1 to C5) with its training recipe, classifiers and settings
+before the data were opened. Amendment~6 followed a second critical reading. It
+adds, for that task, intervals that resample slides and patients, the
+leave-one-slide-out check and the comparison at matched resolution
+(predictions C6 to C11). Two results that the reader had computed from the
+released logits were known when it was written (the within-score part for 20
+to 1{,}000 bins, and the error of the 100-bin transfer on the splits of the
+study); they are reproduced and carry no prediction. Amendment~7 added the
+witness bound (Appendix~\ref{app:witness}; predictions W1 to W6); the results
+on the ImageNet validation set were known when it was written and carry no
+prediction. Amendment~8 added the size of the bound (predictions W7 to W9),
+with the planning formula developed on the validation set. Amendment~9
+corrected the count of labels, recorded four analyses of a further critical
+reading that were known when it was written, and fixed the rule for fitting
+without labels with predictions W10 to W12 for ImageNet-C. Amendment~10
+corrected three statements, stored the outputs of the income models, recorded
+the comparison of offsets of a further critical reading, and fixed the
+combined rule with predictions W13 to W16 for tumour detection and 50 income
+populations. Amendment~11 recorded, without predictions, the statement for a
+fixed pool of rows and the sensitivity of W13. The code release contains the protocol as frozen and
+as it stood after each amendment, with the hash of every version.
+Tables~\ref{tab:predictions} and~\ref{tab:predictionsb} list every prediction and
+its outcome.
+
+
+
+\section{Further Details and Results}
+\label{app:tables}
+
+\paragraph{Classifiers.} All checkpoints are public ImageNet-1K weights used as
+released. Primary: ResNet-50 with two published training recipes (v1 and v2
+weights), ConvNeXt-T, ViT-B/16, Swin-T and EfficientNet-B0. Others: DenseNet-201,
+ResNeXt-50, RegNetX-4GF, MobileNetV3-L, DeiT-S, XCiT-S12, PoolFormer-S24,
+MaxViT-T, ResMLP-12, MViTv2-T, ConvMixer-768/32 and PVTv2-B2. For each we cache
+logits and penultimate features of the 50{,}000 validation images. The teachers
+of the known-answer study were selected by a rule on published accuracy among
+the twelve other classifiers: the most accurate (MaxViT-T) and the sixth
+(DeiT-S). The temperature-scaled state uses one temperature fitted on the
+fitting set by negative log-likelihood~\cite{guo2017calibration}.
+
+\paragraph{Tabular task.} Person records of the 2018 one-year public-use
+microdata sample, filtered and encoded as in~\cite{ding2021retiring} (adults
+with positive income and working hours; ten features; label: income above
+50{,}000 USD); the California sample has 195{,}665 rows. Models are trained on
+half of the California rows with scikit-learn~\cite{pedregosa2011scikit}:
+logistic regression on one-hot and standardised features, and histogram
+gradient boosting with 200 iterations. The remaining rows form fitting, rate and
+evaluation sets. Confidence is $\max(p,1-p)$. Besides the learned statistic
+(gradient boosting that predicts correctness) we use four attributes directly as
+groups (Table~\ref{tab:tabular}).
+
+\emph{Histopathology task.} Camelyon17-WILDS v1.0~\cite{koh2021wilds}: tumour
+against normal tissue in $96\times96$ patches of lymph-node slides, with the
+official splits (302{,}436 training patches from three hospitals, 33{,}560
+held-out patches of the same hospitals, which are our source set, and 34{,}904
+and 85{,}054 patches of two other hospitals). Six ImageNet checkpoints
+(ResNet-50 with two sets of weights, DenseNet-121, EfficientNet-B0,
+ConvNeXt-T, Swin-T) were fine-tuned with one recipe fixed beforehand: AdamW,
+learning rate $10^{-4}$, weight decay 0.01, batch size 256, two epochs, cosine
+schedule, random flips and quarter turns, one seed, last checkpoint. The
+source set is split five times into fitting (40\%), rate (40\%) and evaluation
+(20\%) sets; $J=20$, $m=5$, $K=4$. Among the five other classifiers as second
+model, source $\GL^R$ and the gain have a mean rank correlation of
+\CamSelRank, and selecting by $\GL^R$ has a regret of \CamSelRegGL{} points
+against \CamSelRegRand{} for a random candidate (no prediction was made).
+Table~\ref{tab:cam} lists the twelve pairs.
+
+\emph{Dependence and resolution on the histopathology task.} The held-out
+source patches come from 30 slides of 26 patients, the patches of hospital~1
+from 10 slides of 8 patients and those of hospital~2 from 10 slides of 9
+patients. Table~\ref{tab:camdep} compares four intervals for the within-score
+part: patches resampled with the source curve fixed (as for the other natural
+targets); slides resampled, 2{,}000 times, with the 30 source slides resampled
+as well and bin edges and curve recomputed; the same with patients; and a
+jackknife interval (delete-one-slide standard errors over target and source
+slides, variances added, Student $t$ with 9 degrees of freedom). The same
+draws are used for all classifiers. Slide-level intervals are 6 to 8 times wider than
+patch-level ones at hospital~1 and 11 to 48 times wider at hospital~2, where
+one slide holds 31{,}878 of the 85{,}054 patches. Table~\ref{tab:cammatched} compares estimates of the
+target accuracy on the five splits of the study, with bin edges and group
+thresholds from the fitting set and rates or curves from the rate set. Predictions
+were made for the rows with 100 bins and four groups and for the isotonic
+curve; the logistic rows are fitted without cells and carry no prediction.
+The 100-bin transfer has an error of \CamMxHundred{} points against
+\CamMxPartnerTwenty{} for the 20-bin correction by the second model, so a finer
+histogram does more than the second model at 20 bins. We have not tested why
+the learned statistic finds no grouping loss on this task; that 99\% source
+accuracy leaves only a few hundred errors to learn from is a candidate
+explanation and no more.
+
+\paragraph{Reading the source-side numbers.} The two ResNet-50 checkpoints share an
+architecture and differ in training recipe. If a subgroup along the learned
+statistic grows from 20\% to 30\% of every confidence level
+($\rho\approx0.06$), accuracy can move by \ExHiBand{} points for the v2 weights
+and by \ExLoBand{} for the v1 weights with no change in the confidence
+histogram; the one-point robustness values are $\rho\le\ExHiRobust$ and
+$\rho\le\ExLoRobust$. These are lower brackets along one statistic.
+Temperature scaling lowers
+$\widehat{\GL}{}^R$ for \TsLower{} of 18 classifiers (median factor
+\TsRatio); for more than two classes it is not a monotone map of the
+confidence and changes the levels of the statistic. The brackets are far
+apart: the upper one, $\sqrt{\E[\mu(1-\mu)]}$, is \RefLo--\RefHi{} points per
+unit of $\sqrt\rho$, the lower one \GLRLo--\GLRHi.
+For income prediction the within-score part is larger than the visible part
+on average ($-$\TLrWithin{} and $-$\TGbWithin{} against $-$\TLrVisible{}
+points). On ImageNetV2 and ImageNet-Sketch we had expected the second model
+to have at least five times the $\GL^R$ of the learned statistic; the
+observed ratio is \MRatio{} and the prediction failed.
+
+\paragraph{Natural shifts: further numbers.} The \NPosCount{} pairs with a
+significantly positive within-score part all come from ConvNeXt-T, Swin-T and
+ViT-B/16 on corruptions. The median absolute within-score part over the
+\NPairs{} image pairs is \NMedIJtwenty{} points with 20 bins and
+\NMedIJtwohundred{} with 200. On the tumour task the classifiers are
+\CamAccLoOne--\CamAccHiOne\% accurate at hospital~1 and
+\CamAccLoTwo--\CamAccHiTwo\% at hospital~2; the share of the accuracy
+drop at unchanged confidence has slide-level intervals of
+\CamShareOneLo--\CamShareOneHi\% at hospital~1 and
+\CamShareTwoLo--\CamShareTwoHi\% at hospital~2. The size of the
+within-score part at hospital~2 is uncertain, its sign is not:
+\CamIMeanTwo{} points, interval \CamIMeanTwoLo--\CamIMeanTwoHi. In the
+exact variant of the stress test the Kolmogorov--Smirnov distance between
+the reweighted and the original confidences is at most \ExactKS, and the
+realised change at $\rho=0.1$ of the first variant ranges from
+$-$\StressMinTenth{} to $-$\StressMaxTenth{} points. An isotonic reliability
+curve without bins has nearly the same error as 100 bins (\CamMxIso{} against
+\CamMxHundred{} points on matched splits; predicted within 0.5). Not
+pre-specified: a logistic model of correctness in the confidence and the
+second model's output lowers the error at matched resolution by
+\CamMxLogitPartnerRed\%, and by \CamMxBothMeanRed\% with the classifier's
+features added.
+
+\paragraph{Selection of a statistic: further numbers.} On the tabular task the
+second model's output removes \TLrPartner\% and \TGbPartner\% of the
+within-score part, below 10\% as predicted for a shift that changes labels. With any one classifier
+left out, the reduction of the within-score part by the second model on
+ImageNet-C is \LooModelLo--\LooModelHi\%, and with any one corruption type
+left out \LooTypeLo--\LooTypeHi\%. Choosing the statistic with the largest
+source $\GL^R$ finds the best of the five candidate statistics for
+\ConfHitGLVtwo, \ConfHitGLSk{} and \ConfHitGLInc{} of six classifiers on
+ImageNetV2, ImageNet-Sketch and ImageNet-C; always choosing the second model's
+probability finds it for \ConfHitSecondVtwo{} of six on each. Among the five
+other classifiers as second model, selecting by $\GL^R$ is at least as good
+as a random candidate for \PWins{} of 6 classifiers (predicted 5); on
+ImageNetV2 and ImageNet-Sketch the rank correlations with the gain are high
+(\PRankVtwo{} and \PRankSk), but the most accurate candidate gains at least
+as much. On ImageNet-C the rank correlation between source $\GL^R$ and the
+gain averages \PRank, and the mean regret is \PRegGL{} points when selecting
+by $\GL^R$, \PRegRand{} for a random candidate and \PRegAcc{} for the most
+accurate one. Across classifiers the reduction by the second model on ImageNet-C
+is \IncPartnerLo--\IncPartnerHi\%, and it reduces the within-score part in
+\IncPartnerSign\% of the \IncIncluded{} pairs where that part is at least two
+points. Among the three statistics of the
+classifier's own output the rank correlations of $\GL^R$ with what is removed
+are $\ConfOwnVtwo$, $\ConfOwnSk$ and $\ConfOwnInc$ (not pre-specified;
+Figure~\ref{fig:checks}b). Not pre-specified: the second model's correction is one-sided. In the
+\IncPosPairs{} pairs where accuracy at fixed confidence \emph{rises} it
+increases the absolute within-score part (\IncPosBefore{} to \IncPosAfter{}
+points), against a decrease from \IncNegBefore{} to \IncNegAfter{} elsewhere. ATC lies below \TR{} by \NAtcGap{} points on
+average. In the known-answer study (Figure~\ref{fig:checks}a) the cell-wise
+95\% bound of Appendix~\ref{app:certificate} is at or below the truth in
+\KCover\% of the cases; it is positive in \KLcbShare\% of them and its
+median is \KLcbTight\% of the truth.
+
+\begin{table}[t]
+\caption{Candidate statistics to add to a confidence monitor: median over the
+six primary classifiers (range in brackets). Entropy, margin and the learned
+statistic use the classifier's own output and features. $\sqrt{\GL^R}$ and the
+stress test ($\rho=0.1$, points) use source data only. ``Removed'': share of
+the within-score part on the target that disappears when the reliability
+transfer uses the statistic as well; for ImageNet-C, share of its mean absolute
+size over the 75 domains.}
+\label{tab:monitors}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Source} & \multicolumn{3}{c}{Removed (\%)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Statistic & $\sqrt{\GL^R}$ & Stress & ImageNetV2 & Sketch & ImageNet-C\\
+\midrule
+\tabinput{generated/table_monitors.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig_checks.pdf}
+  \caption{(a)~Known-answer study: estimated against true $\sqrt{\GL^{R}}$ for
+  240 cases with teacher-drawn labels; the line marks equality. (b)~Source-side
+  $\sqrt{\GL^{R}}$ of five candidate monitor statistics for six classifiers
+  against the share of the within-score part that the statistic removes on
+  ImageNetV2.}
+  \Description{Left: a scatter plot of points close to the diagonal. Right: a
+  scatter plot in which statistics with larger source grouping loss remove a
+  larger share; points for the second model's probability lie at the upper
+  right.}
+  \label{fig:checks}
+\end{figure}
+
+
+\paragraph{Intervals.} For natural targets: 1{,}000 bootstrap resamples of the
+target images with the source curve held fixed. For the stress test: 1{,}000
+resamples of the evaluation images with the weights held fixed, combined over
+the five splits.
+
+\paragraph{Further observations.}
+Table~\ref{tab:all} gives the results for every classifier and both states, and
+Table~\ref{tab:sens} the sensitivity to the grouping parameters; the estimate
+is stable for $m\ge2$ and decreases when fewer groups are used. On the tabular
+task (Table~\ref{tab:tabular}) the observed composition part of the change was
+inside the source curve at the observed budget in every (target, bin) pair, as
+the decomposition requires, and the observed budgets along the learned
+statistic have medians between 0.03 and 0.09. ImageNet-R and
+ImageNet-A~\cite{hendrycks2021many,hendrycks2021natural} were analysed as
+exploratory targets only, because the cached predictions are 1000-way on
+200-class subsets; the mean visible and within-score parts are given in
+Table~\ref{tab:explore}.
+
+
+
+
+\begin{table}[H]
+\caption{Sensitivity to the number of coarse bins $J$, fine bins per coarse bin
+$m$ and groups $K$ (classifiers as released). Median over 18 classifiers of
+$\widehat{\GL}{}^R$ ($10^{-3}$) and of its square root (points); number of
+classifiers with a positive bound in both arms.}
+\label{tab:sens}
+\centering\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$J$ & $m$ & $K$ & Bins & $\widehat{\GL}{}^R$ & $\sqrt{\cdot}$ & Bound $>0$\\
+\midrule
+\tabinput{generated/table_sens.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Tabular task: statistics used as groups. $\widehat{\GL}{}^R$ in
+$10^{-3}$; bound at $\rho=1$ in points; $\rho_{\mathrm{obs}}$: median observed
+within-score chi-square of the group shares between a target state and
+California; Red.: reduction of the mean absolute error of \TR{} when the
+statistic is used (\%).}
+\label{tab:tabular}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Statistic & Groups & $\widehat{\GL}{}^R$ & Bound & $\rho_{\mathrm{obs}}$ & Red.\\
+\midrule
+\tabinput{generated/table_tabular.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{ImageNet-C replication by severity: reduction (\%) of the mean absolute
+within-score part when the reliability transfer also uses the statistic,
+pooled over six classifiers and 15 corruption types. Negative values mean that
+the corrected estimate is worse. The split by severity was not pre-specified.}
+\label{tab:incsev}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Statistic & 1 & 2 & 3 & 4 & 5 & All\\
+\midrule
+\tabinput{generated/table_inc_severity.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Exploratory targets (mean over six primary classifiers, points).}
+\label{tab:explore}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Target & $D$ & $V$ & $I$\\
+\midrule
+\tabinput{generated/table_explore.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Known-answer study: twelve student--teacher pairs. Acc.: accuracy of
+the student in the teacher's world. $\GL$ values in units of $10^{-3}$: exact
+(1{,}000 bins), on 100 bins, true and estimated $\GL^R$ (mean of 20 draws).
+Capt.: true $\GL^R$ as a share of the 100-bin $\GL$ (\%). Worst: largest unseen
+accuracy drop at $\rho=0.1$ computed from the known $\eta$, in points.}
+\label{tab:known}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Student & Teacher & Acc. & $\GL$ & $\GL_{100}$ & $\GL^R$ & $\widehat{\GL}{}^R$ & Capt. & Worst\\
+\midrule
+\tabinput{generated/table_known.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Stress test with coarse cells (as in Table~\ref{tab:source}) and in
+the exact variant that keeps the 100-bin histogram of the held-out sample:
+realised accuracy change in points. TV: largest total variation distance of a
+1{,}000-bin confidence histogram under the exact weights; KS: largest
+Kolmogorov--Smirnov distance (five splits, $\rho\le1$). The 1{,}000-bin
+histogram moves as much as under the same weights permuted at random inside
+fine bins (ratio of total variation distances at most \ExactTVRatioMax).}
+\label{tab:exact}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$\rho=0.1$} & \multicolumn{2}{c}{$\rho=1$} & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Classifier & coarse & exact & coarse & exact & TV & KS\\
+\midrule
+\tabinput{generated/table_exact.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Choosing among five candidate second models. Mean gain over the six
+primary classifiers: reduction of the absolute within-score part in points
+(ImageNet-C: mean over 75 domains). Best: number of classifiers for which the
+rule picks the candidate with the largest ImageNet-C gain.}
+\label{tab:select}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Selection rule & ImageNet-C & Best & ImageNetV2 & Sketch\\
+\midrule
+\tabinput{generated/table_select.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Histopathology task: six classifiers, two unseen hospitals. $V$:
+visible part; $I$: within-score part with 100 bins; $I_{20}$: with 20 bins, and
+after the correction by the learned statistic (Own) and by the second model's
+probability (Second); all in points. Errors of ATC and of the reliability
+transfer (TR) in points.}
+\label{tab:cam}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Accuracy} & & & & \multicolumn{2}{c}{Corrected} & \multicolumn{2}{c}{Error}\\
+\cmidrule(lr){3-4}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Classifier & H. & source & target & $V$ & $I$ & $I_{20}$ & Own & Second & ATC & TR\\
+\midrule
+\tabinput{generated/table_cam.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Histopathology task: 95\% intervals of the within-score part (points)
+under four treatments of the dependence between patches, and its range when
+one of the ten target slides is removed.}
+\label{tab:camdep}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Classifier & H. & $I$ & Patches & Slides & Patients & Jackknife $t$ & One slide out\\
+\midrule
+\tabinput{generated/table_cam_dep.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\caption{Histopathology task: mean absolute error (points) of estimates of
+the target accuracy on matched splits, over the twelve pairs. ``2nd'': uses a
+second model. ``Red.'': reduction relative to the 100-bin reliability transfer
+(\%); ``Wins'': pairs with a smaller error than it.}
+\label{tab:cammatched}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Estimate & 2nd & Error & Red. & Wins\\
+\midrule
+\tabinput{generated/table_cam_matched.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\caption{Pre-specified predictions and their outcomes, part 1. K: known-answer
+study; S: source-side studies (S1: control without grouping loss); N: natural
+image shifts; T: tabular task.}
+\label{tab:predictions}
+\centering\scriptsize
+\begin{tabular}{@{}lp{0.59\textwidth}p{0.30\textwidth}l@{}}
+\toprule
+ & Prediction & Outcome & Held\\
+\midrule
+\tabinput{generated/table_predictions_a.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\clearpage
+\begin{table*}[p]
+\caption{Pre-specified predictions and their outcomes, part 2. M: monitor
+statistics; P: selection among second models; C: histopathology task.}
+\label{tab:predictionsb}
+\centering\scriptsize
+\begin{tabular}{@{}lp{0.59\textwidth}p{0.30\textwidth}l@{}}
+\toprule
+ & Prediction & Outcome & Held\\
+\midrule
+\tabinput{generated/table_predictions_b.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[p]
+\caption{All 18 classifiers, as released and after temperature scaling.
+$\widehat{\GL}{}^R$ in units of $10^{-3}$ with naive ($m=1$) and score-balanced
+($m=5$) groups; finite-sample bound at $\rho=1$ in points for each of the two
+arms; realised stress-test change in points (classifiers as released).}
+\label{tab:all}
+\centering\footnotesize
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Classifier & State & Acc. & $\widehat{\GL}{}^R_{m=1}$ & $\widehat{\GL}{}^R_{m=5}$ & Bound, arm 1 & Bound, arm 2 & Stress, $\rho=0.1$ & Stress, $\rho=1$\\
+\midrule
+\tabinput{generated/table_source_all.tex}
+\bottomrule
+\end{tabular}
+\end{table*}

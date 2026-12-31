@@ -1,0 +1,24 @@
+K1 & the cell-wise bound at $\rho=1$ is at or below the true restricted curve in at least 95\% of the 240 cases & 100\% & yes \\
+K2 & the noise-corrected $\sqrt{\mathrm{GL}^{R}}$ is within 10\% of the truth in the median case; the uncorrected plug-in is above it & median ratio 0.98; plug-in 1.15 & yes \\
+K3 & the cross-score share of the 100-bin grouping loss is at most 5\% for all twelve pairs & largest share 2.1\% & yes \\
+K3b & true $\mathrm{GL}^{R}$ with $m=5$ is at least 70\% of its value with $m=1$ (median) & 91\% & yes \\
+K4 & the learned statistic captures between 10\% and 60\% of the 100-bin grouping loss for all twelve pairs & 1\% to 27\%; below 10\% for 8 of 12 & no \\
+K5 & estimated $\mathrm{GL}^{R}$ and the exact grouping loss have Spearman correlation at least 0.6 over the twelve pairs & 0.08 & no \\
+S1 & with no within-score heterogeneity, the noise-corrected $\mathrm{GL}^{R}$ with $m=5$ is below a tenth of its $m=1$ value, and the cell-wise bound is zero in at least 99\% of repetitions & ratio of means 0.13 (population ratio 0.04); bound zero in 100\% & no \\
+S2a & noise-corrected $\mathrm{GL}^{R}$ with $m=5$ is at least half of its $m=1$ value for at least 15 of 18 classifiers as released & 18 of 18; median ratio 0.88 & yes \\
+S2b & the cell-wise bound at $\rho=1$ is positive in both arms for at least 9 of 18 classifiers as released, and for fewer after temperature scaling & 11 of 18 raw, 1 of 18 scaled & yes \\
+S3a & the realised change is negative for all 18 classifiers at $\rho=0.1$ and $\rho=1$, and at least half of $\sqrt{\rho\,\mathrm{GL}^{R}}$ for at least 15 of 18 at $\rho=0.1$ & negative for 18 and 18; at least half for 18 of 18 & yes \\
+S3b & the KS distance between reweighted and unweighted confidences is at most 0.01 for all 18 at $\rho\le1$ & largest value over checkpoints, folds and budgets 0.0067 & yes \\
+S3c & under the same weights AC, DoC, ATC and TRANSFER each move by at most 20\% of the realised change for at least 15 of 18 classifiers & 18 of 18 for every estimator; largest move 0.04 points & yes \\
+S4a & exact stress test: the largest deviation of a fine-bin mass is below $10^{-9}$ for every classifier and split & largest deviation 1e-16 & yes \\
+S4b & exact stress test: the realised change at $\rho=0.1$ is negative for all 18 classifiers and its median is at least 80\% of that of the original stress test & negative for 18 of 18; ratio of medians 0.99 & yes \\
+S4c & a finite-sample bound on (fine bin, group) cells is positive in both arms for at most 3 of 18 classifiers with two groups and for none with eight & 3 of 18 with two groups, 1 with eight & no \\
+N1 & the within-score part is significantly negative in at least 70\% of the 462 pairs and significantly positive in at most 5\% & negative in 75\%, positive in 15\% & no \\
+N2 & its median absolute size is at least 2 points, and at least 3 points for all six classifiers on ImageNetV2 & median 6.2; ImageNetV2 4.5 to 5.7 & yes \\
+N3 & the absolute error of ATC and the size of the within-score part have Spearman correlation at least 0.7; the median errors of AC and DoC are at least the median within-score part & correlation -0.10; AC 8.1, DoC 6.5 against 6.2 & no \\
+N4 & the median implied budget lies between 0.001 and 0.3 & 0.024 & yes \\
+N5 & the correction by the learned statistic removes at most 25\% of the within-score part for all twelve pairs & median 2\%, largest 26\% (1 pair above 25\%) & no \\
+T1 & the within-score part is at least 1 point for at least half of the 50 targets, for both models & 78\% and 88\% of targets & yes \\
+T2 & the correction by the learned statistic lowers the mean absolute error of TRANSFER by at least 20\% for both models & -7\% and 0\% & no \\
+T3 & the observed composition part is within the source curve at the observed budget in at least 95\% of (target, bin) pairs & 100\% & yes \\
+T4 & the median observed budget along the learned statistic lies between 0.001 and 0.3 & 0.035 and 0.085 & yes \\

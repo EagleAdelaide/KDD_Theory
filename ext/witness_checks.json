@@ -1,0 +1,215 @@
+{
+  "population_min_weight_violation": -6.1564933151458945e-09,
+  "population_bin_mass_max_abs": 5.551115123125783e-16,
+  "population_budget_max_excess": 5.551115123125783e-17,
+  "population_accuracy_move_max_abs": 1.6653345369377348e-16,
+  "population_bound_minus_exact_curve_max": 1.3530843112619095e-16,
+  "population_bound_minus_sqrt_max": 0.0,
+  "exact_iid_laws": 2600,
+  "exact_iid_max_excess_over_alpha": {
+    "0.05": -0.05,
+    "0.3": -0.2994377269943099,
+    "0.7": -0.527637674753692
+  },
+  "exact_iid_max_expectation_ratio": 0.9999995786134,
+  "exact_two_laws_max_excess_over_alpha": {
+    "0.05": -0.05,
+    "0.3": -0.3,
+    "0.7": -0.6506142022542125
+  },
+  "exact_two_laws_max_expectation_ratio": 0.9938476782318953,
+  "simulation": [
+    {
+      "n": 1000,
+      "kind": "zero",
+      "reps": 300,
+      "theta_bound_above_truth": 0,
+      "variance_bound_below_truth": 0,
+      "adaptive_above_truth": 0,
+      "positive": 0,
+      "median_ratio_to_truth": 0.0
+    },
+    {
+      "n": 1000,
+      "kind": "negative",
+      "reps": 300,
+      "theta_bound_above_truth": 0,
+      "variance_bound_below_truth": 0,
+      "adaptive_above_truth": 0,
+      "positive": 0,
+      "median_ratio_to_truth": 0.0
+    },
+    {
+      "n": 1000,
+      "kind": "positive",
+      "reps": 300,
+      "theta_bound_above_truth": 0,
+      "variance_bound_below_truth": 0,
+      "adaptive_above_truth": 0,
+      "positive": 55,
+      "median_ratio_to_truth": 0.0
+    },
+    {
+      "n": 1000,
+      "kind": "sparse",
+      "reps": 300,
+      "theta_bound_above_truth": 0,
+      "variance_bound_below_truth": 0,
+      "adaptive_above_truth": 0,
+      "positive": 175,
+      "median_ratio_to_truth": 0.04978581606116926
+    },
+    {
+      "n": 1000,
+      "kind": "continuous",
+      "reps": 300,
+      "theta_bound_above_truth": 0,
+      "variance_bound_below_truth": 0,
+      "adaptive_above_truth": 0,
+      "positive": 0,
+      "median_ratio_to_truth": 0.0
+    },
+    {
+      "n": 25000,
+      "kind": "zero",
+      "reps": 300,
+      "theta_bound_above_truth": 0,
+      "variance_bound_below_truth": 0,
+      "adaptive_above_truth": 0,
+      "positive": 0,
+      "median_ratio_to_truth": 0.0
+    },
+    {
+      "n": 25000,
+      "kind": "negative",
+      "reps": 300,
+      "theta_bound_above_truth": 0,
+      "variance_bound_below_truth": 0,
+      "adaptive_above_truth": 0,
+      "positive": 0,
+      "median_ratio_to_truth": 0.0
+    },
+    {
+      "n": 25000,
+      "kind": "positive",
+      "reps": 300,
+      "theta_bound_above_truth": 0,
+      "variance_bound_below_truth": 0,
+      "adaptive_above_truth": 0,
+      "positive": 300,
+      "median_ratio_to_truth": 0.8761032247799622
+    },
+    {
+      "n": 25000,
+      "kind": "sparse",
+      "reps": 300,
+      "theta_bound_above_truth": 0,
+      "variance_bound_below_truth": 0,
+      "adaptive_above_truth": 0,
+      "positive": 300,
+      "median_ratio_to_truth": 0.8755333783054451
+    },
+    {
+      "n": 25000,
+      "kind": "continuous",
+      "reps": 300,
+      "theta_bound_above_truth": 0,
+      "variance_bound_below_truth": 0,
+      "adaptive_above_truth": 0,
+      "positive": 300,
+      "median_ratio_to_truth": 0.7533770858533131
+    }
+  ],
+  "exact_adaptive_laws": 300,
+  "exact_adaptive_max_excess_over_alpha": -0.04992611950331051,
+  "exact_adaptive_variance_max_excess_over_its_level": -0.009999993828646244,
+  "exact_adaptive_max_probability_positive_with_scale_above_plain": 0.9991064250092186,
+  "size": [
+    {
+      "n": 1000,
+      "kind": "positive",
+      "reps": 200,
+      "sides_violated": 0,
+      "below_probability_statement": {
+        "0.1": 0,
+        "0.5": 0
+      },
+      "median_L_minus_statement_without_deviation_term": 0.04420618083243236
+    },
+    {
+      "n": 1000,
+      "kind": "sparse",
+      "reps": 200,
+      "sides_violated": 0,
+      "below_probability_statement": {
+        "0.1": 0,
+        "0.5": 0
+      },
+      "median_L_minus_statement_without_deviation_term": 0.04749451371964209
+    },
+    {
+      "n": 5000,
+      "kind": "positive",
+      "reps": 200,
+      "sides_violated": 0,
+      "below_probability_statement": {
+        "0.1": 0,
+        "0.5": 0
+      },
+      "median_L_minus_statement_without_deviation_term": 0.015335624608596369
+    },
+    {
+      "n": 5000,
+      "kind": "sparse",
+      "reps": 200,
+      "sides_violated": 0,
+      "below_probability_statement": {
+        "0.1": 0,
+        "0.5": 0
+      },
+      "median_L_minus_statement_without_deviation_term": 0.016622644950065463
+    },
+    {
+      "n": 25000,
+      "kind": "positive",
+      "reps": 200,
+      "sides_violated": 0,
+      "below_probability_statement": {
+        "0.1": 0,
+        "0.5": 0
+      },
+      "median_L_minus_statement_without_deviation_term": 0.006156584317785109
+    },
+    {
+      "n": 25000,
+      "kind": "sparse",
+      "reps": 200,
+      "sides_violated": 0,
+      "below_probability_statement": {
+        "0.1": 0,
+        "0.5": 0
+      },
+      "median_L_minus_statement_without_deviation_term": 0.006258434942415859
+    }
+  ],
+  "exact_pool_cases": 300,
+  "exact_pool_max_expectation_ratio": 0.9954105468971897,
+  "exact_pool_max_excess_over_alpha": {
+    "0.05": -0.05,
+    "0.3": -0.3,
+    "0.7": -0.6880952380952381,
+    "0.95": -0.6285714285714286
+  },
+  "checks": {
+    "population_tilts": true,
+    "population_below_exact_curves": true,
+    "exact_coverage_iid": true,
+    "exact_coverage_two_laws": true,
+    "simulation_coverage": true,
+    "simulation_null_never_positive": true,
+    "exact_adaptive_coverage": true,
+    "size_sides": true,
+    "size_probability_statement": true,
+    "exact_coverage_fixed_pool": true
+  }
+}

@@ -1,0 +1,23 @@
+\section{Limitations and Conclusion}
+\label{sec:limits}
+
+\paragraph{Limitations.}
+\emph{The lower bracket is loose.} Its estimate captured
+\KCapLo--\KCapHi\% of the true grouping loss in the known-answer study, does
+not rank classifiers, and was close to zero on the histopathology task; a
+small estimate is not evidence of safety.
+\emph{The budget $\rho$ is not observable}; the user chooses a range for it.
+\emph{Covariate shift.} If labelling changes as well, the within-score part
+contains a term that no statistic of the inputs can see, as on the tabular
+task; natural image targets may also leave the source support.
+\emph{Scope.} The image results use two source
+datasets, the histopathology targets are two hospitals with ten slides each,
+and we have no deployment stream with naturally arriving labels. The witness bound needs independent labelled rows (or a fixed pool, about
+which alone it then speaks) and a score fixed in advance, concerns targets with the source histogram, and needs thousands of labels.
+
+\paragraph{Conclusion.}
+What a confidence monitor cannot see has an exact description: under covariate
+shift the unseen accuracy change is at most $\sqrt{\rho\,\GL}$, attained for
+$\rho\le\GL$, and part of it can be certified from labelled data. In
+practice: report the accuracy estimate with its sensitivity band, and run the
+stress test and the witness bound on validation data.

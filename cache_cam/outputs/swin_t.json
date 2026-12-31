@@ -1,0 +1,16 @@
+{
+  "model": "swin_t",
+  "seed": 20270301,
+  "epochs": 2,
+  "batch": 256,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "steps": 2362,
+  "final_train_loss": 0.020369149001780898,
+  "acc_heldout_source": 0.9932359952324196,
+  "acc_hospital1": 0.9214130185652074,
+  "acc_hospital2": 0.8868013262162862,
+  "seconds_train": 216.94093585014343,
+  "seconds_total": 253.96829843521118,
+  "gpu": "NVIDIA A100-SXM4-40GB"
+}
